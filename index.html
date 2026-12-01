@@ -1,0 +1,3575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="صوبك">
+    <link rel="apple-touch-icon" id="apple-touch-icon" sizes="180x180" href="">
+    <meta name="theme-color" content="#E06D64">
+    <title>صوبك — Sawbak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #E06D64;
+            --primary-red-dark: #9E332B;
+            --light-bg: #FFFFFF;
+            --ink-dark: #111114;
+            --ink-muted: rgba(17, 17, 20, 0.72);
+            --card-surface: rgba(255, 255, 255, 0.28);
+            --card-border: rgba(255, 255, 255, 0.96);
+            --pill-glass-gradient: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(255, 255, 255, 0.56) 55%,
+                rgba(255, 226, 223, 0.52) 100%
+            );
+            --pill-glass-shadow:
+                0 12px 28px rgba(17, 17, 20, 0.15),
+                0 3px 10px rgba(224, 109, 100, 0.18),
+                0 0 0 1px rgba(17, 17, 20, 0.1),
+                inset 0 2px 1.5px rgba(255, 255, 255, 1),
+                inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.85);
+            --heavy-glass-edge:
+                0 10px 24px rgba(17, 17, 20, 0.12),
+                0 0 0 1.25px rgba(17, 17, 20, 0.12),
+                inset 0 2px 1.5px rgba(255, 255, 255, 1),
+                inset 0 -2px 1.5px rgba(255, 255, 255, 0.88),
+                inset 1.5px 0 1.5px rgba(255, 255, 255, 0.9),
+                inset -1.5px 0 1.5px rgba(255, 255, 255, 0.9);
+            --omr-color: var(--primary-red);
+        }
+
+        /* Ultra-transparent, crisp, high-contrast glass dark mode */
+        body.dark-mode {
+            --primary-red: #FF7A70;
+            --primary-red-dark: #FFA39C;
+            --light-bg: radial-gradient(circle at 18% 12%, rgba(255, 122, 112, 0.16), transparent 42%),
+                        radial-gradient(circle at 84% 22%, rgba(125, 180, 255, 0.12), transparent 46%),
+                        radial-gradient(circle at 50% 88%, rgba(255, 145, 120, 0.11), transparent 50%),
+                        #07090E;
+            --ink-dark: #FFFFFF;
+            --ink-muted: rgba(255, 255, 255, 0.78);
+            --card-surface: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.085) 0%,
+                rgba(255, 255, 255, 0.025) 55%,
+                rgba(255, 122, 112, 0.055) 100%
+            );
+            --card-border: rgba(255, 255, 255, 0.28);
+            --pill-glass-gradient: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.14) 0%,
+                rgba(255, 255, 255, 0.04) 58%,
+                rgba(255, 122, 112, 0.09) 100%
+            );
+            --pill-glass-shadow:
+                0 14px 32px rgba(0, 0, 0, 0.62),
+                0 0 0 1px rgba(255, 255, 255, 0.14),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+            --heavy-glass-edge:
+                0 12px 28px rgba(0, 0, 0, 0.56),
+                0 0 0 1px rgba(255, 255, 255, 0.13),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.32),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+                inset 1px 0 1px rgba(255, 255, 255, 0.18),
+                inset -1px 0 1px rgba(255, 255, 255, 0.18);
+            --omr-color: var(--primary-red);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background: var(--light-bg);
+            background-attachment: fixed;
+            color: var(--ink-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            min-height: 100dvh;
+            transition: background 0.28s ease, color 0.28s ease;
+        }
+
+        .icon-glass-edge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.92) 0%,
+                rgba(255, 255, 255, 0.44) 60%,
+                rgba(255, 226, 223, 0.42) 100%
+            );
+            backdrop-filter: blur(24px) saturate(210%);
+            -webkit-backdrop-filter: blur(24px) saturate(210%);
+            border: 1.8px solid #FFFFFF;
+            box-shadow:
+                0 8px 18px rgba(17, 17, 20, 0.12),
+                0 0 0 1.25px rgba(17, 17, 20, 0.13),
+                inset 0 2px 1.5px #FFFFFF,
+                inset 0 -2px 1.5px rgba(255, 255, 255, 0.92);
+        }
+
+        body.dark-mode .icon-glass-edge {
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.16) 0%,
+                rgba(255, 255, 255, 0.04) 60%,
+                rgba(255, 122, 112, 0.12) 100%
+            );
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1.4px solid rgba(255, 255, 255, 0.34);
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.48),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.36);
+        }
+
+        /* ---------- Omani Rial Emblem ---------- */
+        .omr-symbol {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 31px;
+            height: 19px;
+            margin-inline-start: 4px;
+            padding: 0;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            color: var(--omr-color);
+            vertical-align: -3px;
+            flex-shrink: 0;
+        }
+
+        .omr-symbol svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            fill: currentColor;
+            filter: drop-shadow(0 0.5px 0.5px rgba(0, 0, 0, 0.08));
+        }
+
+        .orange-bg .omr-symbol,
+        .bg-orange .omr-symbol,
+        .is-orange .omr-symbol,
+        [data-bg="orange"] .omr-symbol,
+        .checkout-btn .omr-symbol {
+            color: #FFFFFF !important;
+        }
+
+        /* ---------- Header & Logo Animation (Identical in Light & Dark Mode) ---------- */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: calc(15px + env(safe-area-inset-top, 0px)) 20px 15px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(28px) saturate(195%);
+            -webkit-backdrop-filter: blur(28px) saturate(195%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 8px 24px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition:
+                background 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                -webkit-backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: background, backdrop-filter, box-shadow;
+        }
+
+        body.dark-mode .header {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            border-bottom-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+        }
+
+        .header.scrolled {
+            background: transparent;
+            backdrop-filter: blur(0px) saturate(100%);
+            -webkit-backdrop-filter: blur(0px) saturate(100%);
+            border-bottom-color: transparent;
+            box-shadow: none;
+            padding: calc(12px + env(safe-area-inset-top, 0px)) 20px 12px;
+        }
+
+        body.dark-mode .header.scrolled {
+            background: transparent;
+            backdrop-filter: blur(0px) saturate(100%);
+            -webkit-backdrop-filter: blur(0px) saturate(100%);
+            border-bottom-color: transparent;
+            box-shadow: none;
+        }
+
+        .header-content {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            max-width: 600px;
+            min-height: 42px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            color: var(--primary-red);
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0);
+            border: 1.5px solid rgba(255, 255, 255, 0);
+            box-shadow: none;
+            transform: translate3d(0, 0, 0) scale(1);
+            transition:
+                transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, background, box-shadow;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            background: var(--pill-glass-gradient);
+            backdrop-filter: blur(28px) saturate(210%);
+            -webkit-backdrop-filter: blur(28px) saturate(210%);
+            opacity: 0;
+            transform: scale(0.92);
+            transition:
+                opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .header.scrolled .logo,
+        body.dark-mode .header.scrolled .logo {
+            padding: 6px 16px;
+            border-color: var(--card-border);
+            box-shadow: var(--pill-glass-shadow);
+            transform: translate3d(var(--logo-shift-x, 0px), 0, 0) scale(1.03);
+        }
+
+        .header.scrolled .logo::before,
+        body.dark-mode .header.scrolled .logo::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--primary-red);
+        }
+
+        .brand-speed-lines {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+        }
+
+        .brand-speed-lines span {
+            display: block;
+            height: 2.6px;
+            border-radius: 999px;
+            background: var(--primary-red);
+            opacity: 0.95;
+        }
+
+        .brand-speed-lines span:nth-child(1) { width: 11px; }
+        .brand-speed-lines span:nth-child(2) { width: 15px; }
+        .brand-speed-lines span:nth-child(3) { width: 8px; }
+
+        .brand-wordmark {
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--primary-red);
+        }
+
+        .location {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px 6px 8px;
+            border-radius: 999px;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--primary-red);
+            opacity: 1;
+            background: var(--pill-glass-gradient);
+            backdrop-filter: blur(28px) saturate(210%);
+            -webkit-backdrop-filter: blur(28px) saturate(210%);
+            border: 1.5px solid var(--card-border);
+            box-shadow: var(--pill-glass-shadow);
+            transform: translate3d(0, 0, 0);
+            transition:
+                opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .header.scrolled .location {
+            opacity: 0;
+            transform: translate3d(0, -8px, 0);
+            pointer-events: none;
+        }
+
+        .location-pin {
+            width: 26px;
+            height: 26px;
+            padding: 4px;
+            flex-shrink: 0;
+            color: var(--primary-red);
+        }
+
+        .location-pin svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.1;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .main-content {
+            padding-bottom: 140px;
+            transition: opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1), transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .header-content {
+            transition: opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1), transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        body.lang-switching .main-content,
+        body.lang-switching .header-content {
+            opacity: 0;
+            transform: scale(0.985) translateY(4px);
+        }
+
+        body.lang-switching .nav-bar {
+            opacity: 0.75;
+            transform: scale(0.98);
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            padding: 24px 20px 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--ink-dark);
+        }
+
+        .hero-subtitle {
+            font-size: 14.5px;
+            color: var(--ink-muted);
+        }
+
+        /* ---------- Categories ---------- */
+        .categories-wrap {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 14px 0;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 10px;
+            padding: 8px 20px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            cursor: grab;
+            touch-action: pan-x;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .categories.dragging {
+            cursor: grabbing;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: background 0.22s ease, color 0.22s ease, transform 0.14s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            border: 1.6px solid var(--card-border);
+            background: var(--pill-glass-gradient);
+            backdrop-filter: blur(28px) saturate(210%);
+            -webkit-backdrop-filter: blur(28px) saturate(210%);
+            box-shadow: var(--heavy-glass-edge);
+            color: var(--ink-dark);
+        }
+
+        .category-chip:active {
+            transform: scale(0.96);
+            opacity: 1;
+            color: var(--primary-red-dark);
+        }
+
+        .category-chip.active {
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.92) 0%,
+                rgba(224, 109, 100, 0.26) 65%,
+                rgba(255, 226, 223, 0.52) 100%
+            );
+            border-color: var(--card-border);
+            box-shadow:
+                0 10px 24px rgba(224, 109, 100, 0.18),
+                0 0 0 1.4px rgba(158, 51, 43, 0.45),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.95);
+            color: var(--primary-red-dark);
+        }
+
+        body.dark-mode .category-chip.active {
+            background: linear-gradient(
+                155deg,
+                rgba(255, 122, 112, 0.26) 0%,
+                rgba(255, 255, 255, 0.12) 65%,
+                rgba(255, 122, 112, 0.16) 100%
+            );
+            border-color: rgba(255, 163, 156, 0.65);
+            box-shadow:
+                0 10px 24px rgba(0, 0, 0, 0.52),
+                0 0 0 1px rgba(255, 163, 156, 0.35),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.38);
+            color: #FFD6D2;
+        }
+
+        .chip-icon {
+            width: 26px;
+            height: 26px;
+            padding: 4px;
+            color: var(--primary-red);
+        }
+
+        .chip-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ---------- Sections ---------- */
+        .section {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-header-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--ink-dark);
+        }
+
+        .section-header-row .section-title {
+            margin-bottom: 0;
+        }
+
+        .section-hint {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        /* ---------- Store Cards ---------- */
+        .store-card {
+            border-radius: 24px;
+            padding: 15px;
+            margin-bottom: 14px;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
+            cursor: pointer;
+            background: var(--card-surface);
+            backdrop-filter: blur(30px) saturate(210%);
+            -webkit-backdrop-filter: blur(30px) saturate(210%);
+            border: 1.5px solid var(--card-border);
+            box-shadow: var(--heavy-glass-edge);
+        }
+
+        .store-card:hover {
+            border-color: var(--card-border);
+        }
+
+        .store-card:active {
+            transform: scale(0.985);
+        }
+
+        .store-image {
+            width: 100%;
+            height: 144px;
+            padding: 12px;
+            border-radius: 22px;
+            background: var(--pill-glass-gradient);
+            border: 1.6px solid var(--card-border);
+            box-shadow: var(--heavy-glass-edge);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+            color: var(--primary-red);
+        }
+
+        .store-image.grocery-bg {
+            background: linear-gradient(
+                155deg,
+                rgba(20, 76, 168, 0.94) 0%,
+                rgba(8, 51, 122, 0.99) 100%
+            );
+            padding: 11px;
+        }
+
+        .store-image img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            border-radius: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.96);
+            box-shadow:
+                0 8px 20px rgba(17, 17, 20, 0.16),
+                0 0 0 1.2px rgba(17, 17, 20, 0.1);
+        }
+
+        .store-name {
+            font-size: 16.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--ink-dark);
+        }
+
+        .store-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .store-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: var(--pill-glass-gradient);
+            border: 1.5px solid var(--card-border);
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+        }
+
+        .star {
+            color: #E5B55B;
+        }
+
+        /* ---------- Product Grid ---------- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .product-card {
+            border-radius: 22px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
+            background: var(--card-surface);
+            backdrop-filter: blur(30px) saturate(210%);
+            -webkit-backdrop-filter: blur(30px) saturate(210%);
+            border: 1.5px solid var(--card-border);
+            box-shadow: var(--heavy-glass-edge);
+        }
+
+        .product-card.orange-bg {
+            background: linear-gradient(155deg, #F97316 0%, #EA580C 100%);
+            border-color: #FFEDD5;
+            color: #FFFFFF;
+        }
+
+        .product-card.orange-bg .product-name,
+        .product-card.orange-bg .product-price {
+            color: #FFFFFF;
+        }
+
+        .product-card:hover {
+            border-color: var(--card-border);
+        }
+
+        .product-card:active {
+            transform: scale(0.96);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 94px;
+            padding: 8px;
+            border-radius: 18px;
+            background: var(--pill-glass-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            border: 1.6px solid var(--card-border);
+            box-shadow: var(--heavy-glass-edge);
+            overflow: hidden;
+        }
+
+        .product-image.orange-bg {
+            background: linear-gradient(155deg, #FB923C 0%, #EA580C 100%);
+            border-color: #FFFFFF;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            border-radius: 12px;
+            border: 1.6px solid rgba(255, 255, 255, 0.96);
+            box-shadow: 0 5px 12px rgba(17, 17, 20, 0.14);
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--ink-dark);
+        }
+
+        .product-price {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--primary-red-dark);
+        }
+
+        /* ---------- Fly to Cart Animation ---------- */
+        .fly-to-cart-clone {
+            position: fixed;
+            z-index: 2500;
+            pointer-events: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(224, 109, 100, 0.42);
+            border: 2px solid #FFFFFF;
+            will-change: transform, opacity;
+        }
+
+        .fly-to-cart-clone img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes cartIconBump {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.22) translateY(-3px); }
+            70% { transform: scale(0.94); }
+            100% { transform: scale(1); }
+        }
+
+        .nav-item.cart-bump .nav-icon {
+            animation: cartIconBump 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            color: var(--primary-red-dark);
+        }
+
+        /* ---------- Bottom Navigation (Restored Exactly from Uploaded File, Both Modes) ---------- */
+        .nav-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 548px;
+            margin: 0 auto;
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-start;
+            padding: 8px 14px max(10px, calc(env(safe-area-inset-bottom, 0px) - 10px));
+            pointer-events: none;
+        }
+
+        .nav-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 520px;
+            height: 76px;
+            padding: 5px;
+            border-radius: 999px;
+            background: var(--pill-glass-gradient);
+            backdrop-filter: blur(32px) saturate(215%);
+            -webkit-backdrop-filter: blur(32px) saturate(215%);
+            border: 1.5px solid var(--card-border);
+            box-shadow: var(--pill-glass-shadow);
+            box-sizing: border-box;
+            pointer-events: auto;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow: hidden;
+            will-change: width, max-width, transform;
+            transition:
+                width 0.52s cubic-bezier(0.32, 0.72, 0, 1),
+                max-width 0.52s cubic-bezier(0.32, 0.72, 0, 1),
+                transform 0.52s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .nav-bar.collapsed {
+            width: 76px;
+            max-width: 76px;
+            justify-content: center;
+        }
+
+        .nav-bar.collapsed .nav-item:not([data-page="home"]) {
+            opacity: 0;
+            pointer-events: none;
+            flex: 0 0 0px;
+            width: 0px;
+            min-width: 0px;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            transform: scale(0.4);
+        }
+
+        .nav-bar.collapsed .nav-item[data-page="home"] {
+            flex: 0 0 66px;
+            width: 66px;
+            height: 66px;
+            padding: 0;
+        }
+
+        .nav-bar.collapsed .nav-lens {
+            width: 66px !important;
+            left: 5px !important;
+            transform: translate3d(0, 0, 0) scale(1) !important;
+            transition:
+                opacity 0.25s ease,
+                transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .nav-lens {
+            position: absolute;
+            top: 5px;
+            left: 0;
+            height: calc(100% - 10px);
+            width: 90px;
+            border-radius: 999px;
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.94) 0%,
+                rgba(255, 255, 255, 0.52) 55%,
+                rgba(255, 226, 223, 0.58) 100%
+            );
+            backdrop-filter: blur(22px) brightness(1.06) saturate(205%);
+            -webkit-backdrop-filter: blur(22px) brightness(1.06) saturate(205%);
+            border: 1.6px solid var(--card-border);
+            box-shadow:
+                0 10px 24px rgba(17, 17, 20, 0.13),
+                0 2px 10px rgba(224, 109, 100, 0.16),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.95);
+            transform: translate3d(0, 0, 0) scale(1);
+            transform-origin: center center;
+            transition:
+                transform 0.44s cubic-bezier(0.22, 1.24, 0.36, 1),
+                width 0.38s cubic-bezier(0.22, 1.18, 0.36, 1),
+                box-shadow 0.22s ease,
+                border-color 0.22s ease;
+            z-index: 3;
+            pointer-events: none;
+            will-change: transform, width;
+        }
+
+        body.dark-mode .nav-lens {
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.22) 0%,
+                rgba(255, 255, 255, 0.08) 55%,
+                rgba(255, 122, 112, 0.18) 100%
+            );
+            backdrop-filter: blur(24px) brightness(1.12) saturate(215%);
+            -webkit-backdrop-filter: blur(24px) brightness(1.12) saturate(215%);
+            border-color: rgba(255, 255, 255, 0.42);
+            box-shadow:
+                0 10px 26px rgba(0, 0, 0, 0.55),
+                inset 0 1.5px 1.2px rgba(255, 255, 255, 0.46);
+        }
+
+        .nav-bar.dragging .nav-lens {
+            transition:
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+            transform: translate3d(var(--lens-x, 0px), 0, 0) scale(1.12, 1.06);
+            border-color: var(--card-border);
+            box-shadow:
+                0 12px 26px rgba(0, 0, 0, 0.15),
+                inset 0 2px 2px rgba(255, 255, 255, 0.9),
+                inset 4px 0 8px rgba(130, 205, 245, 0.26),
+                inset -4px 0 8px rgba(235, 130, 175, 0.26);
+        }
+
+        .nav-bar.moving .nav-lens {
+            box-shadow:
+                0 10px 22px rgba(0, 0, 0, 0.12),
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-item {
+            position: relative;
+            z-index: 4;
+            flex: 1 1 0;
+            height: 100%;
+            background: transparent;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            cursor: pointer;
+            color: var(--ink-dark);
+            opacity: 0.86;
+            transform: scale(1);
+            transition:
+                opacity 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+                color 0.16s ease,
+                flex 0.48s cubic-bezier(0.32, 0.72, 0, 1),
+                width 0.48s cubic-bezier(0.32, 0.72, 0, 1),
+                transform 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+            border-radius: 999px;
+        }
+
+        .nav-item:hover {
+            opacity: 1;
+        }
+
+        .nav-item.active {
+            opacity: 1;
+            color: var(--primary-red-dark);
+            transform: scale(1.05);
+        }
+
+        .nav-item:active,
+        .nav-item.active:active {
+            opacity: 1;
+            color: var(--primary-red-dark);
+            transform: scale(0.97);
+        }
+
+        .nav-item:active .nav-icon,
+        .nav-item:active .nav-label,
+        .nav-item.active .nav-icon,
+        .nav-item.active .nav-label {
+            opacity: 1;
+            color: var(--primary-red-dark);
+        }
+
+        .nav-icon {
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: currentColor;
+            opacity: 1;
+            transition: transform 0.24s cubic-bezier(0.22, 1.22, 0.36, 1), color 0.16s ease;
+        }
+
+        .nav-item.active .nav-icon {
+            transform: translateY(-1px) scale(1.08);
+            color: var(--primary-red-dark);
+        }
+
+        .nav-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.1;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: currentColor;
+            opacity: 1;
+            text-align: center;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+
+        /* ---------- Search Page (No rectangular rings inside options) ---------- */
+        .search-container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 16px 15px 56px;
+            border-radius: 999px;
+            border: 1.6px solid var(--card-border);
+            outline: none;
+            background: var(--pill-glass-gradient);
+            backdrop-filter: blur(28px) saturate(210%);
+            -webkit-backdrop-filter: blur(28px) saturate(210%);
+            color: var(--ink-dark);
+            font-size: 15px;
+            box-shadow: var(--heavy-glass-edge);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--ink-muted);
+        }
+
+        html[dir="rtl"] .search-input {
+            padding: 15px 56px 15px 16px;
+        }
+
+        .search-input:focus {
+            border-color: var(--card-border);
+            box-shadow:
+                0 10px 24px rgba(224, 109, 100, 0.16),
+                0 0 0 1.4px rgba(158, 51, 43, 0.45),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.9);
+        }
+
+        .search-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 12px;
+            width: 32px;
+            height: 32px;
+            padding: 6px;
+            color: var(--ink-dark);
+        }
+
+        html[dir="rtl"] .search-icon {
+            left: auto;
+            right: 12px;
+        }
+
+        .search-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.1;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .recent-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 6px;
+            border-radius: 0;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            color: var(--ink-dark);
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .recent-badge {
+            width: 30px;
+            height: 30px;
+            padding: 6px;
+            color: var(--primary-red);
+            flex-shrink: 0;
+        }
+
+        .recent-badge svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ---------- Cart Page ---------- */
+        .cart-container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            border-radius: 22px;
+            margin-bottom: 12px;
+            background: var(--card-surface);
+            backdrop-filter: blur(30px) saturate(210%);
+            -webkit-backdrop-filter: blur(30px) saturate(210%);
+            border: 1.5px solid var(--card-border);
+            box-shadow: var(--heavy-glass-edge);
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            padding: 5px;
+            border-radius: 18px;
+            background: var(--pill-glass-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.6px solid var(--card-border);
+            box-shadow: var(--heavy-glass-edge);
+            flex-shrink: 0;
+            color: var(--ink-dark);
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.96);
+            box-shadow: 0 4px 10px rgba(17, 17, 20, 0.12);
+        }
+
+        .cart-item-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--ink-dark);
+        }
+
+        .cart-item-price {
+            font-size: 13.5px;
+            color: var(--ink-muted);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            border: 1.6px solid var(--card-border);
+            background: var(--pill-glass-gradient);
+            box-shadow:
+                0 6px 14px rgba(17, 17, 20, 0.08),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.45);
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1.5px solid #FFFFFF;
+            background: var(--primary-red);
+            color: #FFFFFF;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            box-shadow:
+                0 4px 10px rgba(224, 109, 100, 0.3),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+        }
+
+        .qty-value {
+            font-size: 15px;
+            font-weight: 700;
+            min-width: 20px;
+            text-align: center;
+            color: var(--ink-dark);
+        }
+
+        /* ---------- Orders Page ---------- */
+        .orders-container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .order-card {
+            border-radius: 22px;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: var(--card-surface);
+            backdrop-filter: blur(30px) saturate(210%);
+            -webkit-backdrop-filter: blur(30px) saturate(210%);
+            border: 1.5px solid var(--card-border);
+            box-shadow: var(--heavy-glass-edge);
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .order-id {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink-dark);
+        }
+
+        .order-status {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1.6px solid var(--card-border);
+            background: var(--pill-glass-gradient);
+            color: var(--primary-red-dark);
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.08),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+        }
+
+        .order-status.done {
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.86) 0%,
+                rgba(76, 175, 130, 0.24) 100%
+            );
+            color: #1F6E43;
+        }
+
+        body.dark-mode .order-status.done {
+            background: linear-gradient(
+                155deg,
+                rgba(52, 211, 153, 0.24) 0%,
+                rgba(16, 185, 129, 0.12) 100%
+            );
+            color: #6EE7B7;
+        }
+
+        .order-meta {
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        /* ---------- Settings Page (No rectangular rings inside options + Glowing Notifications in Dark Mode) ---------- */
+        .settings-container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .settings-section {
+            border-radius: 24px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            background: var(--card-surface);
+            backdrop-filter: blur(30px) saturate(210%);
+            -webkit-backdrop-filter: blur(30px) saturate(210%);
+            border: 1.5px solid var(--card-border);
+            box-shadow: var(--heavy-glass-edge);
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 6px;
+            border-radius: 0;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            margin-bottom: 0;
+            cursor: pointer;
+            transition: opacity 0.22s ease, transform 0.16s ease;
+        }
+
+        .settings-item:active {
+            transform: scale(0.985);
+        }
+
+        .settings-item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .settings-icon {
+            width: 36px;
+            height: 36px;
+            padding: 8px;
+            color: var(--primary-red);
+        }
+
+        .settings-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.95;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .settings-label {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink-dark);
+        }
+
+        .chevron {
+            width: 28px;
+            height: 28px;
+            border-radius: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            opacity: 0.85;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink-dark);
+        }
+
+        html[dir="rtl"] .chevron {
+            transform: scaleX(-1);
+        }
+
+        .toggle {
+            width: 52px;
+            height: 31px;
+            border-radius: 999px;
+            border: 1.6px solid var(--card-border);
+            background: rgba(17, 17, 20, 0.22);
+            box-shadow:
+                0 5px 12px rgba(0, 0, 0, 0.08),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.45);
+            position: relative;
+            cursor: pointer;
+            transition: background 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+            flex-shrink: 0;
+        }
+
+        body.dark-mode .toggle {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.34);
+            box-shadow:
+                0 6px 14px rgba(0, 0, 0, 0.52),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+
+        .toggle.active {
+            background: var(--primary-red);
+            border-color: #FFFFFF;
+            box-shadow:
+                0 0 14px rgba(224, 109, 100, 0.48),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.7);
+        }
+
+        body.dark-mode .toggle.active {
+            background: #FF6B5E;
+            border-color: #FFE0DD;
+            box-shadow:
+                0 0 18px rgba(255, 107, 94, 0.78),
+                0 0 6px rgba(255, 190, 184, 0.55),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+        }
+
+        .toggle-knob {
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 1.5px solid #FFFFFF;
+            background: #FFFFFF;
+            box-shadow:
+                0 3px 8px rgba(0, 0, 0, 0.2),
+                inset 0 1.5px 1px #FFFFFF;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toggle.active .toggle-knob {
+            transform: translateX(20px);
+        }
+
+        html[dir="rtl"] .toggle-knob {
+            left: auto;
+            right: 3px;
+        }
+
+        html[dir="rtl"] .toggle.active .toggle-knob {
+            transform: translateX(-20px);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+            padding: 4px 4px 4px;
+        }
+
+        .lang-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 999px;
+            border: 1.6px solid var(--card-border);
+            background: var(--pill-glass-gradient);
+            box-shadow:
+                0 6px 14px rgba(17, 17, 20, 0.07),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.45);
+            color: var(--ink-dark);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .lang-btn.active {
+            border-color: var(--card-border);
+            box-shadow:
+                0 8px 18px rgba(224, 109, 100, 0.18),
+                0 0 0 1.35px rgba(158, 51, 43, 0.45),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.9);
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.92) 0%,
+                rgba(224, 109, 100, 0.26) 100%
+            );
+            color: var(--primary-red-dark);
+        }
+
+        body.dark-mode .lang-btn.active {
+            background: linear-gradient(
+                155deg,
+                rgba(255, 122, 112, 0.28) 0%,
+                rgba(255, 255, 255, 0.12) 100%
+            );
+            border-color: rgba(255, 163, 156, 0.65);
+            color: #FFD6D2;
+        }
+
+        /* ---------- Pages & Transitions ---------- */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.24s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Checkout */
+        .checkout-btn {
+            position: fixed;
+            bottom: calc(90px + max(10px, calc(env(safe-area-inset-bottom, 0px) - 10px)));
+            left: 50%;
+            transform: translate3d(-50%, 0, 0);
+            width: calc(100% - 40px);
+            max-width: 400px;
+            padding: 16px;
+            border-radius: 999px;
+            border: 1.7px solid #FFFFFF;
+            background: var(--primary-red);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow:
+                0 10px 24px rgba(224, 109, 100, 0.34),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.9);
+            z-index: 998;
+            display: none;
+            will-change: transform;
+        }
+
+        .page.active .checkout-btn {
+            display: block;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            margin-bottom: 16px;
+            opacity: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .empty-icon .icon {
+            width: 84px;
+            height: 84px;
+            padding: 18px;
+        }
+
+        .empty-icon .icon,
+        .empty-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .empty-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--ink-dark);
+        }
+
+        .empty-subtitle {
+            font-size: 14px;
+            color: var(--ink-muted);
+        }
+
+        /* Shared icons */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .page.active {
+                animation: none !important;
+            }
+            .header,
+            .logo,
+            .logo::before,
+            .location,
+            .nav-lens,
+            .nav-item,
+            .nav-icon,
+            .fly-to-cart-clone,
+            .nav-item.cart-bump {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="main-header">
+        <div class="header-content">
+            <div class="logo" id="logo-text" aria-label="صوبك">
+                <span class="brand-mark">
+                    <span class="brand-speed-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <span class="brand-wordmark">صوبك</span>
+                </span>
+            </div>
+            <div class="location">
+                <span class="location-pin icon-glass-edge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 21.2c4.4-3.9 7.2-7.4 7.2-11.2a7.2 7.2 0 1 0-14.4 0c0 3.8 2.8 7.3 7.2 11.2Z"/>
+                        <circle cx="12" cy="10" r="2.4"/>
+                    </svg>
+                </span>
+                <span id="location-text">ولاية بدية، عُمان</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- ================= Home ================= -->
+        <div class="page active" id="home-page" data-cell="home">
+            <section class="hero">
+                <h1 class="hero-title" id="hero-title">ماذا تريد أن تطلب اليوم؟</h1>
+                <p class="hero-subtitle" id="hero-subtitle">اطلب من أفضل المطاعم والبقالات في مدينتك</p>
+            </section>
+
+            <section class="categories-wrap">
+                <div class="categories" id="categories-strip">
+                    <div class="category-chip active" data-category="all" id="cat-all">الكل</div>
+                    <div class="category-chip" data-category="restaurant" id="cat-restaurant">
+                        <span class="chip-icon icon-glass-edge"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 006 0V3M7 3v18M20 3c-1.5 1-2 3-2 5s.5 4 2 5v8"/></svg></span>
+                        <span>مطاعم</span>
+                    </div>
+                    <div class="category-chip" data-category="grocery" id="cat-grocery">
+                        <span class="chip-icon icon-glass-edge"><svg viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.8 15M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></span>
+                        <span>بقالة</span>
+                    </div>
+                    <div class="category-chip" data-category="cafe" id="cat-cafe">
+                        <span class="chip-icon icon-glass-edge"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 010 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8zM6 2v3M10 2v3M14 2v3"/></svg></span>
+                        <span>مقاهي</span>
+                    </div>
+                    <div class="category-chip" data-category="dessert" id="cat-dessert">
+                        <span class="chip-icon icon-glass-edge"><svg viewBox="0 0 24 24"><path d="M12 8v13M8 21h8M12 8a3 3 0 100-6 3 3 0 000 6zM5 8h14l-1.5 6h-11L5 8z"/></svg></span>
+                        <span>حلويات</span>
+                    </div>
+                    <div class="category-chip" data-category="pharmacy" id="cat-pharmacy">
+                        <span class="chip-icon icon-glass-edge"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span>
+                        <span>صيدليات</span>
+                    </div>
+                    <div class="category-chip" data-category="gifts" id="cat-gifts">
+                        <span class="chip-icon icon-glass-edge"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-3.5-5-1.5S10.5 8 12 8zm0 0c1.5-3 5-3.5 5-1.5S13.5 8 12 8z"/></svg></span>
+                        <span>هدايا</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title" id="popular-title">الأكثر شعبية</h2>
+                <div id="stores-list"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header-row">
+                    <h2 class="section-title" id="products-title">منتجات مقترحة</h2>
+                    <span class="section-hint" id="add-hint">اضغط لإضافة للسلة</span>
+                </div>
+                <div class="product-grid" id="products-grid"></div>
+            </section>
+        </div>
+
+        <!-- ================= Search ================= -->
+        <div class="page" id="search-page" data-cell="search">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <span class="search-icon icon-glass-edge"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    <input type="text" class="search-input" id="search-input" placeholder="ابحث عن مطعم، بقالة، أو منتج...">
+                </div>
+
+                <div class="section" style="padding-inline: 0;">
+                    <h2 class="section-title" id="recent-title">عمليات بحث سابقة</h2>
+                    <div class="recent-option">
+                        <span class="recent-badge icon-glass-edge"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+                        <span id="recent1">مطاعم إيطالية</span>
+                    </div>
+                    <div class="recent-option">
+                        <span class="recent-badge icon-glass-edge"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+                        <span id="recent2">بقالة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= Cart ================= -->
+        <div class="page" id="cart-page" data-cell="cart">
+            <div class="cart-container">
+                <h2 class="section-title" id="cart-title">سلة التسوق</h2>
+
+                <div id="cart-items"></div>
+
+                <div id="empty-cart" class="empty-state" style="display: none;">
+                    <div class="empty-icon"><div class="icon icon-glass-edge"><svg viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.8 15M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></div></div>
+                    <div class="empty-title" id="empty-cart-title">سلتك فارغة</div>
+                    <div class="empty-subtitle" id="empty-cart-subtitle">ابدأ بالتسوق من متجرك المفضل</div>
+                </div>
+
+                <button class="checkout-btn" id="checkout-btn" type="button">إتمام الطلب - ٦٫٩٠٠ <span class="omr-symbol"></span></button>
+            </div>
+        </div>
+
+        <!-- ================= Orders ================= -->
+        <div class="page" id="orders-page" data-cell="orders">
+            <div class="orders-container">
+                <h2 class="section-title" id="orders-title">طلباتي</h2>
+
+                <div class="order-card">
+                    <div class="order-top">
+                        <span class="order-id">#10234</span>
+                        <span class="order-status" id="status-1">قيد التوصيل</span>
+                    </div>
+                    <div class="order-meta" id="order-meta-1">بيتزا هت • ٦٫٩٠٠ <span class="omr-symbol"></span> • اليوم ٧:٣٠ م</div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-top">
+                        <span class="order-id">#10198</span>
+                        <span class="order-status done" id="status-2">تم التسليم</span>
+                    </div>
+                    <div class="order-meta" id="order-meta-2">برجر كنج • ٤٫٢٠٠ <span class="omr-symbol"></span> • أمس ٩:١٥ م</div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-top">
+                        <span class="order-id">#10155</span>
+                        <span class="order-status done" id="status-3">تم التسليم</span>
+                    </div>
+                    <div class="order-meta" id="order-meta-3">بقالة العثمان • ١٢٫٠٠٠ <span class="omr-symbol"></span> • ٢٨ نوفمبر</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= Settings ================= -->
+        <div class="page" id="settings-page" data-cell="settings">
+            <div class="settings-container">
+                <h2 class="section-title" id="settings-title">الإعدادات</h2>
+
+                <div class="settings-section">
+                    <div class="settings-item" id="dark-mode-item">
+                        <div class="settings-item-left">
+                            <span class="settings-icon icon-glass-edge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+                                </svg>
+                            </span>
+                            <span class="settings-label" id="dark-mode-label">الدارك مود (النظام الليلي)</span>
+                        </div>
+                        <div class="toggle" id="dark-mode-toggle" role="switch" aria-checked="false">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <span class="settings-icon icon-glass-edge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                                    <path d="M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/>
+                                </svg>
+                            </span>
+                            <span class="settings-label" id="lang-label">اللغة</span>
+                        </div>
+                    </div>
+                    <div class="lang-switch">
+                        <button class="lang-btn active" data-lang="ar" id="ar-btn" type="button">العربية</button>
+                        <button class="lang-btn" data-lang="en" id="en-btn" type="button">English</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-item" id="notif-item">
+                        <div class="settings-item-left">
+                            <span class="settings-icon icon-glass-edge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                                </svg>
+                            </span>
+                            <span class="settings-label" id="notif-label">الإشعارات</span>
+                        </div>
+                        <div class="toggle active" id="notif-toggle" role="switch" aria-checked="true">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <span class="settings-icon icon-glass-edge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 21s7-5.6 7-11.5a7 7 0 1 0-14 0C5 15.4 12 21 12 21Z"/>
+                                    <circle cx="12" cy="9.5" r="2.5"/>
+                                </svg>
+                            </span>
+                            <span class="settings-label" id="location-label">عنوان التوصيل</span>
+                        </div>
+                        <span class="chevron">›</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <span class="settings-icon icon-glass-edge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+                                    <path d="M2 10h20M6 15h4"/>
+                                </svg>
+                            </span>
+                            <span class="settings-label" id="payment-label">طرق الدفع</span>
+                        </div>
+                        <span class="chevron">›</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <span class="settings-icon icon-glass-edge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M9.5 9a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.1 2.2-2.1 3.7"/>
+                                    <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none"/>
+                                </svg>
+                            </span>
+                            <span class="settings-label" id="help-label">المساعدة</span>
+                        </div>
+                        <span class="chevron">›</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <span class="settings-icon icon-glass-edge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 11v6"/>
+                                    <circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/>
+                                </svg>
+                            </span>
+                            <span class="settings-label" id="about-label">عن التطبيق</span>
+                        </div>
+                        <span class="chevron">›</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= Bottom Navigation ================= -->
+    <div class="nav-container">
+        <nav class="nav-bar" id="nav-bar" aria-label="القائمة الرئيسية">
+            <div class="nav-lens" id="nav-lens" aria-hidden="true"></div>
+
+            <button class="nav-item active" data-page="home" type="button">
+                <div class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+                    </svg>
+                </div>
+                <div class="nav-label" id="nav-home">الرئيسية</div>
+            </button>
+
+            <button class="nav-item" data-page="search" type="button">
+                <div class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </div>
+                <div class="nav-label" id="nav-search">البحث</div>
+            </button>
+
+            <button class="nav-item" data-page="cart" id="nav-cart-btn" type="button">
+                <div class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                </div>
+                <div class="nav-label" id="nav-cart">السلة</div>
+            </button>
+
+            <button class="nav-item" data-page="orders" type="button">
+                <div class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>
+                    </svg>
+                </div>
+                <div class="nav-label" id="nav-orders">الطلبات</div>
+            </button>
+
+            <button class="nav-item" data-page="settings" type="button">
+                <div class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+                    </svg>
+                </div>
+                <div class="nav-label" id="nav-settings">الإعدادات</div>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        'use strict';
+
+        /* ---------- Omani Currency Emblem SVG ---------- */
+        const OMR_EMBLEM_SVG = `<svg viewBox="0 0 120 72" aria-hidden="true"><path d="M56 3 C45 3 38 11 36 22 C35 28 38 33 43 37 L14 37 L7 48 L47 48 C50 53 54 57 59 60 L2 60 L0 70 L94 70 L102 60 L74 60 C66 56 60 51 56 48 L112 48 L120 37 L53 37 C48 33 46 28 48 22 C50 16 56 13 63 14 C70 15 76 21 81 29 L91 23 C84 11 72 3 56 3 Z"/></svg>`;
+
+        function isOrangeBackgroundColor(bgColor) {
+            if (!bgColor || bgColor === 'transparent' || bgColor === 'rgba(0, 0, 0, 0)') return false;
+            const match = bgColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+            if (!match) return false;
+            const r = Number(match[1]);
+            const g = Number(match[2]);
+            const b = Number(match[3]);
+            return r >= 190 && g >= 70 && g <= 185 && b <= 75;
+        }
+
+        function syncOMRSymbols() {
+            document.querySelectorAll('.omr-symbol').forEach(el => {
+                if (!el.querySelector('svg')) {
+                    el.innerHTML = OMR_EMBLEM_SVG;
+                }
+
+                let forcedOrange = false;
+                let node = el.parentElement;
+                while (node && node !== document.body) {
+                    if (
+                        node.classList.contains('orange-bg') ||
+                        node.classList.contains('bg-orange') ||
+                        node.classList.contains('is-orange') ||
+                        node.getAttribute('data-bg') === 'orange'
+                    ) {
+                        forcedOrange = true;
+                        break;
+                    }
+                    const computedBg = window.getComputedStyle(node).backgroundColor;
+                    if (isOrangeBackgroundColor(computedBg)) {
+                        forcedOrange = true;
+                        break;
+                    }
+                    node = node.parentElement;
+                }
+
+                if (forcedOrange) {
+                    el.style.color = '#FFFFFF';
+                } else {
+                    el.style.color = '';
+                }
+            });
+        }
+
+        /* ---------- Store & Product Images ---------- */
+        function createPizzaHutLogoDataUrl() {
+            const c = document.createElement('canvas');
+            c.width = 480;
+            c.height = 480;
+            const ctx = c.getContext('2d');
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, 480, 480);
+
+            ctx.save();
+            ctx.translate(240, 240);
+
+            ctx.beginPath();
+            ctx.moveTo(-210, -20);
+            ctx.bezierCurveTo(-218, -148, -108, -222, 28, -216);
+            ctx.bezierCurveTo(155, -210, 226, -108, 216, 28);
+            ctx.bezierCurveTo(205, 155, 100, 226, -36, 216);
+            ctx.bezierCurveTo(-148, 206, -206, 115, -210, -20);
+            ctx.closePath();
+            ctx.fillStyle = '#C8102E';
+            ctx.fill();
+
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 10;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(0, 0, 184, -2.35, -1.15);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(0, 0, 184, 0.35, 1.45);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(-124, -44);
+            ctx.lineTo(-74, -118);
+            ctx.lineTo(68, -118);
+            ctx.lineTo(124, -44);
+            ctx.closePath();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = 'italic 700 66px "Cairo", "Segoe UI", sans-serif';
+            ctx.fillText('Pizza', 0, 22);
+            ctx.fillText('Hut', 8, 88);
+
+            ctx.font = '700 18px sans-serif';
+            ctx.fillStyle = '#C8102E';
+            ctx.fillText('TM', 196, 202);
+
+            ctx.restore();
+            return c.toDataURL('image/png');
+        }
+
+        function createBurgerKingLogoDataUrl() {
+            const c = document.createElement('canvas');
+            c.width = 480;
+            c.height = 480;
+            const ctx = c.getContext('2d');
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, 480, 480);
+
+            ctx.fillStyle = '#F5820D';
+            ctx.beginPath();
+            ctx.moveTo(14, 132);
+            ctx.bezierCurveTo(30, 26, 450, 26, 466, 132);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(14, 364);
+            ctx.lineTo(466, 364);
+            ctx.bezierCurveTo(450, 462, 30, 462, 14, 364);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#EC1C24';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '900 86px "Segoe UI", Arial, sans-serif';
+            ctx.fillText('BURGER', 240, 186);
+            ctx.font = '900 98px "Segoe UI", Arial, sans-serif';
+            ctx.fillText('KING', 240, 284);
+
+            ctx.font = '700 20px sans-serif';
+            ctx.fillStyle = '#18181B';
+            ctx.fillText('®', 438, 458);
+
+            return c.toDataURL('image/png');
+        }
+
+        function createGroceryStoreLogoDataUrl() {
+            const c = document.createElement('canvas');
+            c.width = 640;
+            c.height = 480;
+            const ctx = c.getContext('2d');
+
+            ctx.fillStyle = '#08337A';
+            ctx.fillRect(0, 0, 640, 480);
+
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 12;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(246, 336);
+            ctx.lineTo(246, 206);
+            ctx.lineTo(324, 134);
+            ctx.lineTo(414, 220);
+            ctx.lineTo(392, 242);
+            ctx.lineTo(378, 230);
+            ctx.lineTo(378, 336);
+            ctx.closePath();
+            ctx.stroke();
+
+            ctx.fillStyle = '#58B947';
+            ctx.beginPath();
+            ctx.ellipse(310, 198, 18, 9, -0.55, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(338, 197, 18, 9, 0.55, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#F7941D';
+            ctx.fillStyle = '#F7941D';
+            ctx.lineWidth = 10;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            ctx.beginPath();
+            ctx.moveTo(196, 228);
+            ctx.lineTo(234, 228);
+            ctx.moveTo(208, 250);
+            ctx.lineTo(242, 250);
+            ctx.moveTo(188, 272);
+            ctx.lineTo(246, 272);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(238, 210);
+            ctx.lineTo(260, 210);
+            ctx.lineTo(275, 280);
+            ctx.lineTo(350, 280);
+            ctx.lineTo(362, 232);
+            ctx.lineTo(266, 232);
+            ctx.stroke();
+
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.moveTo(296, 232);
+            ctx.lineTo(300, 280);
+            ctx.moveTo(324, 232);
+            ctx.lineTo(327, 280);
+            ctx.moveTo(272, 256);
+            ctx.lineTo(356, 256);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(286, 304, 11, 0, Math.PI * 2);
+            ctx.arc(340, 304, 11, 0, Math.PI * 2);
+            ctx.fill();
+
+            return c.toDataURL('image/png');
+        }
+
+        function createStarbucksLogoDataUrl() {
+            const c = document.createElement('canvas');
+            c.width = 480;
+            c.height = 480;
+            const ctx = c.getContext('2d');
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, 480, 480);
+
+            ctx.beginPath();
+            ctx.arc(240, 240, 186, 0, Math.PI * 2);
+            ctx.fillStyle = '#00704A';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(240, 240, 152, 0, Math.PI * 2);
+            ctx.fillStyle = '#F7EFE2';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(240, 244, 98, 0, Math.PI * 2);
+            ctx.fillStyle = '#00704A';
+            ctx.fill();
+
+            ctx.fillStyle = '#F7EFE2';
+            ctx.beginPath();
+            ctx.arc(240, 224, 26, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(195, 290);
+            ctx.quadraticCurveTo(240, 248, 285, 290);
+            ctx.quadraticCurveTo(240, 315, 195, 290);
+            ctx.fill();
+
+            ctx.fillStyle = '#FBBF24';
+            ctx.beginPath();
+            ctx.moveTo(240, 174);
+            ctx.lineTo(246, 188);
+            ctx.lineTo(261, 189);
+            ctx.lineTo(249, 199);
+            ctx.lineTo(253, 214);
+            ctx.lineTo(240, 206);
+            ctx.lineTo(227, 214);
+            ctx.lineTo(231, 199);
+            ctx.lineTo(219, 189);
+            ctx.lineTo(234, 188);
+            ctx.closePath();
+            ctx.fill();
+
+            return c.toDataURL('image/png');
+        }
+
+        function createBakeryStoreLogoDataUrl() {
+            const c = document.createElement('canvas');
+            c.width = 480;
+            c.height = 480;
+            const ctx = c.getContext('2d');
+
+            const bg = ctx.createLinearGradient(0, 0, 480, 480);
+            bg.addColorStop(0, '#FFFBEB');
+            bg.addColorStop(1, '#FEF3C7');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 480, 480);
+
+            ctx.beginPath();
+            ctx.arc(240, 232, 162, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = '#D97706';
+            ctx.stroke();
+
+            ctx.fillStyle = '#B45309';
+            ctx.beginPath();
+            ctx.ellipse(240, 256, 104, 54, 0, Math.PI, Math.PI * 2);
+            ctx.lineTo(344, 286);
+            ctx.lineTo(136, 286);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = '#FDE68A';
+            ctx.lineWidth = 7;
+            ctx.lineCap = 'round';
+            [205, 240, 275].forEach(x => {
+                ctx.beginPath();
+                ctx.moveTo(x, 216);
+                ctx.lineTo(x - 10, 246);
+                ctx.stroke();
+            });
+
+            return c.toDataURL('image/png');
+        }
+
+        function createPharmacyStoreLogoDataUrl() {
+            const c = document.createElement('canvas');
+            c.width = 480;
+            c.height = 480;
+            const ctx = c.getContext('2d');
+
+            const bg = ctx.createLinearGradient(0, 0, 480, 480);
+            bg.addColorStop(0, '#ECFDF5');
+            bg.addColorStop(1, '#D1FAE5');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 480, 480);
+
+            ctx.beginPath();
+            ctx.arc(240, 240, 166, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = '#059669';
+            ctx.stroke();
+
+            ctx.fillStyle = '#10B981';
+            ctx.beginPath();
+            ctx.roundRect(208, 134, 64, 212, 18);
+            ctx.roundRect(134, 208, 212, 64, 18);
+            ctx.fill();
+
+            return c.toDataURL('image/png');
+        }
+
+        function createFlowersStoreLogoDataUrl() {
+            const c = document.createElement('canvas');
+            c.width = 480;
+            c.height = 480;
+            const ctx = c.getContext('2d');
+
+            const bg = ctx.createLinearGradient(0, 0, 480, 480);
+            bg.addColorStop(0, '#FFF1F2');
+            bg.addColorStop(1, '#FFE4E6');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 480, 480);
+
+            ctx.beginPath();
+            ctx.arc(240, 240, 166, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = '#E11D48';
+            ctx.stroke();
+
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                ctx.beginPath();
+                ctx.ellipse(240 + Math.cos(a) * 44, 224 + Math.sin(a) * 44, 34, 22, a, 0, Math.PI * 2);
+                ctx.fillStyle = i % 2 === 0 ? '#FB7185' : '#F43F5E';
+                ctx.fill();
+            }
+            ctx.beginPath();
+            ctx.arc(240, 224, 24, 0, Math.PI * 2);
+            ctx.fillStyle = '#FBBF24';
+            ctx.fill();
+
+            ctx.strokeStyle = '#16A34A';
+            ctx.lineWidth = 10;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(240, 268);
+            ctx.lineTo(240, 356);
+            ctx.stroke();
+
+            return c.toDataURL('image/png');
+        }
+
+        function createSaladPhoto() {
+            const c = document.createElement('canvas');
+            c.width = 360;
+            c.height = 270;
+            const ctx = c.getContext('2d');
+
+            const bg = ctx.createRadialGradient(180, 135, 15, 180, 135, 220);
+            bg.addColorStop(0, '#F0FDF4');
+            bg.addColorStop(1, '#DCFCE7');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 360, 270);
+
+            ctx.beginPath();
+            ctx.ellipse(180, 170, 124, 66, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.stroke();
+
+            for (let i = 0; i < 14; i++) {
+                const ang = (i / 14) * Math.PI * 2;
+                const lx = 180 + Math.cos(ang) * 70;
+                const ly = 154 + Math.sin(ang) * 32;
+                ctx.beginPath();
+                ctx.ellipse(lx, ly, 27, 15, ang, 0, Math.PI * 2);
+                ctx.fillStyle = i % 2 === 0 ? '#22C55E' : '#4ADE80';
+                ctx.fill();
+            }
+
+            [[146, 146], [206, 140], [180, 168], [160, 174]].forEach(([tx, ty]) => {
+                ctx.beginPath();
+                ctx.arc(tx, ty, 11, 0, Math.PI * 2);
+                ctx.fillStyle = '#EF4444';
+                ctx.fill();
+            });
+
+            return c.toDataURL('image/jpeg', 0.92);
+        }
+
+        function createJuicePhoto() {
+            const c = document.createElement('canvas');
+            c.width = 360;
+            c.height = 270;
+            const ctx = c.getContext('2d');
+
+            const bg = ctx.createRadialGradient(180, 135, 15, 180, 135, 220);
+            bg.addColorStop(0, '#FFF7ED');
+            bg.addColorStop(1, '#FFEDD5');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 360, 270);
+
+            const juice = ctx.createLinearGradient(0, 68, 0, 222);
+            juice.addColorStop(0, '#FBBF24');
+            juice.addColorStop(0.5, '#F97316');
+            juice.addColorStop(1, '#EA580C');
+            ctx.fillStyle = juice;
+            ctx.beginPath();
+            ctx.roundRect(132, 70, 98, 146, 18);
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(255,255,255,0.35)';
+            ctx.fillRect(145, 82, 12, 122);
+
+            ctx.strokeStyle = '#EF4444';
+            ctx.lineWidth = 7;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(200, 124);
+            ctx.lineTo(222, 44);
+            ctx.lineTo(250, 40);
+            ctx.stroke();
+
+            return c.toDataURL('image/jpeg', 0.92);
+        }
+
+        function createCoffeeCupPhoto() {
+            const c = document.createElement('canvas');
+            c.width = 360;
+            c.height = 270;
+            const ctx = c.getContext('2d');
+
+            const bg = ctx.createRadialGradient(180, 135, 15, 180, 135, 220);
+            bg.addColorStop(0, '#ECFDF5');
+            bg.addColorStop(1, '#D1FAE5');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 360, 270);
+
+            ctx.beginPath();
+            ctx.roundRect(126, 78, 108, 136, 22);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#00704A';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.roundRect(122, 114, 116, 56, 10);
+            ctx.fillStyle = '#00704A';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(180, 142, 16, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+
+            return c.toDataURL('image/jpeg', 0.92);
+        }
+
+        function createPastryPhoto() {
+            const c = document.createElement('canvas');
+            c.width = 360;
+            c.height = 270;
+            const ctx = c.getContext('2d');
+
+            const bg = ctx.createRadialGradient(180, 135, 15, 180, 135, 220);
+            bg.addColorStop(0, '#FFFBEB');
+            bg.addColorStop(1, '#FDE68A');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 360, 270);
+
+            ctx.beginPath();
+            ctx.ellipse(180, 152, 92, 46, -0.14, 0, Math.PI * 2);
+            ctx.fillStyle = '#D97706';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.ellipse(180, 144, 72, 30, -0.14, 0, Math.PI * 2);
+            ctx.fillStyle = '#F59E0B';
+            ctx.fill();
+
+            return c.toDataURL('image/jpeg', 0.92);
+        }
+
+        function createMedicinePhoto() {
+            const c = document.createElement('canvas');
+            c.width = 360;
+            c.height = 270;
+            const ctx = c.getContext('2d');
+
+            const bg = ctx.createRadialGradient(180, 135, 15, 180, 135, 220);
+            bg.addColorStop(0, '#F0FDF4');
+            bg.addColorStop(1, '#CCFBF1');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 360, 270);
+
+            ctx.beginPath();
+            ctx.roundRect(136, 72, 88, 134, 18);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#0D9488';
+            ctx.stroke();
+
+            ctx.fillStyle = '#0D9488';
+            ctx.beginPath();
+            ctx.roundRect(169, 108, 22, 62, 6);
+            ctx.roundRect(149, 128, 62, 22, 6);
+            ctx.fill();
+
+            return c.toDataURL('image/jpeg', 0.92);
+        }
+
+        function createBouquetPhoto() {
+            const c = document.createElement('canvas');
+            c.width = 360;
+            c.height = 270;
+            const ctx = c.getContext('2d');
+
+            const bg = ctx.createRadialGradient(180, 135, 15, 180, 135, 220);
+            bg.addColorStop(0, '#FFF1F2');
+            bg.addColorStop(1, '#FECDD3');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 360, 270);
+
+            [[148, 118, '#F43F5E'], [184, 106, '#FB7185'], [214, 124, '#E11D48'], [172, 136, '#FDA4AF']].forEach(([fx, fy, col]) => {
+                ctx.beginPath();
+                ctx.arc(fx, fy, 24, 0, Math.PI * 2);
+                ctx.fillStyle = col;
+                ctx.fill();
+            });
+
+            ctx.beginPath();
+            ctx.moveTo(126, 148);
+            ctx.lineTo(234, 148);
+            ctx.lineTo(180, 232);
+            ctx.closePath();
+            ctx.fillStyle = '#FDE68A';
+            ctx.fill();
+
+            return c.toDataURL('image/jpeg', 0.92);
+        }
+
+        const pizzaPhotoUrl = createPizzaHutLogoDataUrl();
+        const burgerPhotoUrl = createBurgerKingLogoDataUrl();
+        const groceryPhotoUrl = createGroceryStoreLogoDataUrl();
+        const starbucksPhotoUrl = createStarbucksLogoDataUrl();
+        const bakeryStorePhotoUrl = createBakeryStoreLogoDataUrl();
+        const pharmacyStorePhotoUrl = createPharmacyStoreLogoDataUrl();
+        const flowersStorePhotoUrl = createFlowersStoreLogoDataUrl();
+
+        const saladPhotoUrl = createSaladPhoto();
+        const juicePhotoUrl = createJuicePhoto();
+        const coffeePhotoUrl = createCoffeeCupPhoto();
+        const pastryPhotoUrl = createPastryPhoto();
+        const medicinePhotoUrl = createMedicinePhoto();
+        const bouquetPhotoUrl = createBouquetPhoto();
+
+        /* ---------- Catalog Data ---------- */
+        const STORES_DATA = [
+            {
+                id: 'pizza-hut',
+                category: 'restaurant',
+                nameAr: 'بيتزا هت',
+                nameEn: 'Pizza Hut',
+                rating: '4.5',
+                timeAr: '20-30 دقيقة',
+                timeEn: '20-30 min',
+                deliveryAr: 'توصيل مجاني',
+                deliveryEn: 'Free delivery',
+                deliveryPrice: null,
+                image: pizzaPhotoUrl,
+                groceryBg: false
+            },
+            {
+                id: 'burger-king',
+                category: 'restaurant',
+                nameAr: 'برجر كنج',
+                nameEn: 'Burger King',
+                rating: '4.3',
+                timeAr: '15-25 دقيقة',
+                timeEn: '15-25 min',
+                deliveryAr: null,
+                deliveryEn: null,
+                deliveryPrice: 1.5,
+                image: burgerPhotoUrl,
+                groceryBg: false
+            },
+            {
+                id: 'othman-grocery',
+                category: 'grocery',
+                nameAr: 'بقالة العثمان',
+                nameEn: 'Al Othman Grocery',
+                rating: '4.7',
+                timeAr: '30-45 دقيقة',
+                timeEn: '30-45 min',
+                deliveryAr: 'توصيل مجاني',
+                deliveryEn: 'Free delivery',
+                deliveryPrice: null,
+                image: groceryPhotoUrl,
+                groceryBg: true
+            },
+            {
+                id: 'starbucks',
+                category: 'cafe',
+                nameAr: 'ستاربكس',
+                nameEn: 'Starbucks',
+                rating: '4.8',
+                timeAr: '15-20 دقيقة',
+                timeEn: '15-20 min',
+                deliveryAr: 'توصيل مجاني',
+                deliveryEn: 'Free delivery',
+                deliveryPrice: null,
+                image: starbucksPhotoUrl,
+                groceryBg: false
+            },
+            {
+                id: 'bakery-shop',
+                category: 'dessert',
+                nameAr: 'مخبز',
+                nameEn: 'Bakery',
+                rating: '4.6',
+                timeAr: '20-30 دقيقة',
+                timeEn: '20-30 min',
+                deliveryAr: null,
+                deliveryEn: null,
+                deliveryPrice: 0.9,
+                image: bakeryStorePhotoUrl,
+                groceryBg: false
+            },
+            {
+                id: 'pharmacy-shop',
+                category: 'pharmacy',
+                nameAr: 'صيدلية',
+                nameEn: 'Pharmacy',
+                rating: '4.9',
+                timeAr: '15-25 دقيقة',
+                timeEn: '15-25 min',
+                deliveryAr: 'توصيل مجاني',
+                deliveryEn: 'Free delivery',
+                deliveryPrice: null,
+                image: pharmacyStorePhotoUrl,
+                groceryBg: false
+            },
+            {
+                id: 'flowers-shop',
+                category: 'gifts',
+                nameAr: 'محل ورود',
+                nameEn: 'Flower Shop',
+                rating: '4.7',
+                timeAr: '25-35 دقيقة',
+                timeEn: '25-35 min',
+                deliveryAr: null,
+                deliveryEn: null,
+                deliveryPrice: 1.2,
+                image: flowersStorePhotoUrl,
+                groceryBg: false
+            }
+        ];
+
+        const PRODUCTS_DATA = [
+            {
+                id: 'pepperoni-pizza',
+                category: 'restaurant',
+                nameAr: 'بيتزا بيبيروني',
+                nameEn: 'Pepperoni Pizza',
+                price: 4.5,
+                image: pizzaPhotoUrl,
+                orangeCard: false
+            },
+            {
+                id: 'chicken-burger',
+                category: 'restaurant',
+                nameAr: 'برجر دجاج',
+                nameEn: 'Chicken Burger',
+                price: 2.8,
+                image: burgerPhotoUrl,
+                orangeCard: false
+            },
+            {
+                id: 'caesar-salad',
+                category: 'grocery',
+                nameAr: 'سلطة سيزر',
+                nameEn: 'Caesar Salad',
+                price: 2.2,
+                image: saladPhotoUrl,
+                orangeCard: false
+            },
+            {
+                id: 'orange-juice',
+                category: 'grocery',
+                nameAr: 'عصير برتقال',
+                nameEn: 'Orange Juice',
+                price: 1.2,
+                image: juicePhotoUrl,
+                orangeCard: true
+            },
+            {
+                id: 'iced-latte',
+                category: 'cafe',
+                nameAr: 'لاتيه مثلج',
+                nameEn: 'Iced Latte',
+                price: 2.1,
+                image: coffeePhotoUrl,
+                orangeCard: false
+            },
+            {
+                id: 'caramel-macchiato',
+                category: 'cafe',
+                nameAr: 'كراميل ماكياتو',
+                nameEn: 'Caramel Macchiato',
+                price: 2.4,
+                image: starbucksPhotoUrl,
+                orangeCard: false
+            },
+            {
+                id: 'butter-croissant',
+                category: 'dessert',
+                nameAr: 'كرواسون بالزبدة',
+                nameEn: 'Butter Croissant',
+                price: 1.1,
+                image: pastryPhotoUrl,
+                orangeCard: false
+            },
+            {
+                id: 'honey-cake',
+                category: 'dessert',
+                nameAr: 'كيكة العسل',
+                nameEn: 'Honey Cake',
+                price: 2.6,
+                image: bakeryStorePhotoUrl,
+                orangeCard: false
+            },
+            {
+                id: 'vitamin-c-pack',
+                category: 'pharmacy',
+                nameAr: 'فيتامين سي',
+                nameEn: 'Vitamin C',
+                price: 3.2,
+                image: medicinePhotoUrl,
+                orangeCard: false
+            },
+            {
+                id: 'first-aid-kit',
+                category: 'pharmacy',
+                nameAr: 'حقيبة إسعافات',
+                nameEn: 'First Aid Kit',
+                price: 4.0,
+                image: pharmacyStorePhotoUrl,
+                orangeCard: false
+            },
+            {
+                id: 'roses-bouquet',
+                category: 'gifts',
+                nameAr: 'باقة ورود حمراء',
+                nameEn: 'Red Roses Bouquet',
+                price: 6.5,
+                image: bouquetPhotoUrl,
+                orangeCard: false
+            },
+            {
+                id: 'gift-flower-box',
+                category: 'gifts',
+                nameAr: 'صندوق هدايا وزهور',
+                nameEn: 'Flower Gift Box',
+                price: 8.0,
+                image: flowersStorePhotoUrl,
+                orangeCard: false
+            }
+        ];
+
+        /* ---------- Omani Rial Formatting ---------- */
+        const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+        function formatOMRAmount(num, lang) {
+            const fixed = Number(num).toFixed(3);
+            if (lang === 'ar') {
+                return fixed
+                    .replace(/\d/g, d => ARABIC_DIGITS[Number(d)])
+                    .replace('.', '٫');
+            }
+            return fixed;
+        }
+
+        function formatOMRHtml(num, lang) {
+            const title = lang === 'ar' ? 'ريال عماني' : 'OMR';
+            return formatOMRAmount(num, lang) + ' <span class="omr-symbol" title="' + title + '" aria-label="' + title + '"></span>';
+        }
+
+        const translations = {
+            ar: {
+                logo: 'صوبك',
+                location: 'ولاية بدية، عُمان',
+                heroTitle: 'ماذا تريد أن تطلب اليوم؟',
+                heroSubtitle: 'اطلب من أفضل المطاعم والبقالات في مدينتك',
+                catAll: 'الكل',
+                catRestaurant: 'مطاعم',
+                catGrocery: 'بقالة',
+                catCafe: 'مقاهي',
+                catDessert: 'حلويات',
+                catPharmacy: 'صيدليات',
+                catGifts: 'هدايا',
+                popular: 'الأكثر شعبية',
+                products: 'منتجات مقترحة',
+                addHint: 'اضغط لإضافة للسلة',
+                searchPlaceholder: 'ابحث عن مطعم، بقالة، أو منتج...',
+                recent: 'عمليات بحث سابقة',
+                cartTitle: 'سلة التسوق',
+                emptyCartTitle: 'سلتك فارغة',
+                emptyCartSubtitle: 'ابدأ بالتسوق من متجرك المفضل',
+                checkout: 'إتمام الطلب',
+                ordersTitle: 'طلباتي',
+                statusShipping: 'قيد التوصيل',
+                statusDone: 'تم التسليم',
+                settings: 'الإعدادات',
+                darkMode: 'الدارك مود (النظام الليلي)',
+                lang: 'اللغة',
+                notifications: 'الإشعارات',
+                deliveryAddress: 'عنوان التوصيل',
+                payment: 'طرق الدفع',
+                help: 'المساعدة',
+                about: 'عن التطبيق',
+                navHome: 'الرئيسية',
+                navSearch: 'البحث',
+                navCart: 'السلة',
+                navOrders: 'الطلبات',
+                navSettings: 'الإعدادات'
+            },
+            en: {
+                logo: 'Sawbak',
+                location: 'Bidiyah, Oman',
+                heroTitle: 'What would you like to order today?',
+                heroSubtitle: 'Order from the best restaurants and groceries in your city',
+                catAll: 'All',
+                catRestaurant: 'Restaurants',
+                catGrocery: 'Grocery',
+                catCafe: 'Cafes',
+                catDessert: 'Desserts',
+                catPharmacy: 'Pharmacies',
+                catGifts: 'Gifts',
+                popular: 'Most Popular',
+                products: 'Recommended Products',
+                addHint: 'Tap to add to cart',
+                searchPlaceholder: 'Search for restaurant, grocery, or product...',
+                recent: 'Recent Searches',
+                cartTitle: 'Shopping Cart',
+                emptyCartTitle: 'Your cart is empty',
+                emptyCartSubtitle: 'Start shopping from your favorite store',
+                checkout: 'Checkout',
+                ordersTitle: 'My Orders',
+                statusShipping: 'On the way',
+                statusDone: 'Delivered',
+                settings: 'Settings',
+                darkMode: 'Dark Mode (Night Mode)',
+                lang: 'Language',
+                notifications: 'Notifications',
+                deliveryAddress: 'Delivery Address',
+                payment: 'Payment Methods',
+                help: 'Help',
+                about: 'About',
+                navHome: 'Home',
+                navSearch: 'Search',
+                navCart: 'Cart',
+                navOrders: 'Orders',
+                navSettings: 'Settings'
+            }
+        };
+
+        let currentLang = 'ar';
+        let activeCategory = 'all';
+
+        let cartItems = [
+            { id: 'pepperoni-pizza', qty: 1 },
+            { id: 'orange-juice', qty: 2 }
+        ];
+
+        function getProductById(productId) {
+            return PRODUCTS_DATA.find(p => p.id === productId);
+        }
+
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        }
+
+        function setHtml(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = value;
+        }
+
+        function renderStores() {
+            const container = document.getElementById('stores-list');
+            if (!container) return;
+
+            const filtered = activeCategory === 'all'
+                ? STORES_DATA
+                : STORES_DATA.filter(s => s.category === activeCategory);
+
+            container.innerHTML = filtered.map(store => {
+                const name = currentLang === 'ar' ? store.nameAr : store.nameEn;
+                const time = currentLang === 'ar' ? store.timeAr : store.timeEn;
+                const deliveryHtml = store.deliveryPrice !== null
+                    ? formatOMRHtml(store.deliveryPrice, currentLang)
+                    : (currentLang === 'ar' ? store.deliveryAr : store.deliveryEn);
+
+                return `
+                    <div class="store-card" data-store="${store.id}">
+                        <div class="store-image ${store.groceryBg ? 'grocery-bg' : ''}">
+                            <img src="${store.image}" alt="${name}">
+                        </div>
+                        <div class="store-name">${name}</div>
+                        <div class="store-info">
+                            <span class="store-rating"><span class="star">⭐</span><span>${store.rating}</span></span>
+                            <span>•</span>
+                            <span>${time}</span>
+                            <span>•</span>
+                            <span>${deliveryHtml}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            syncOMRSymbols();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+
+            const filtered = activeCategory === 'all'
+                ? PRODUCTS_DATA
+                : PRODUCTS_DATA.filter(p => p.category === activeCategory);
+
+            grid.innerHTML = filtered.map(prod => {
+                const name = currentLang === 'ar' ? prod.nameAr : prod.nameEn;
+                const orangeClass = prod.orangeCard ? 'orange-bg' : '';
+                const orangeAttr = prod.orangeCard ? 'data-bg="orange"' : '';
+
+                return `
+                    <div class="product-card ${orangeClass}" data-product-id="${prod.id}" ${orangeAttr}>
+                        <div class="product-image ${orangeClass}" ${orangeAttr}>
+                            <img src="${prod.image}" alt="${name}">
+                        </div>
+                        <div class="product-name">${name}</div>
+                        <div class="product-price">${formatOMRHtml(prod.price, currentLang)}</div>
+                    </div>
+                `;
+            }).join('');
+
+            grid.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', function () {
+                    const pid = this.dataset.productId;
+                    const imgEl = this.querySelector('.product-image img');
+                    addProductToCartWithAnimation(pid, imgEl);
+                });
+            });
+
+            syncOMRSymbols();
+        }
+
+        function renderCart() {
+            const listEl = document.getElementById('cart-items');
+            const emptyEl = document.getElementById('empty-cart');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            if (!listEl || !emptyEl) return;
+
+            if (!cartItems.length) {
+                listEl.innerHTML = '';
+                emptyEl.style.display = 'block';
+                if (checkoutBtn) checkoutBtn.style.display = 'none';
+                return;
+            }
+
+            emptyEl.style.display = 'none';
+
+            listEl.innerHTML = cartItems.map(entry => {
+                const prod = getProductById(entry.id);
+                if (!prod) return '';
+                const name = currentLang === 'ar' ? prod.nameAr : prod.nameEn;
+                return `
+                    <div class="cart-item" data-cart-id="${prod.id}">
+                        <div class="cart-item-image"><img src="${prod.image}" alt="${name}"></div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${name}</div>
+                            <div class="cart-item-price">${formatOMRHtml(prod.price, currentLang)}</div>
+                        </div>
+                        <div class="quantity-control">
+                            <button class="qty-btn" data-id="${prod.id}" data-action="minus" type="button">−</button>
+                            <span class="qty-value">${entry.qty}</span>
+                            <button class="qty-btn" data-id="${prod.id}" data-action="plus" type="button">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            listEl.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const pid = this.dataset.id;
+                    const action = this.dataset.action;
+                    const idx = cartItems.findIndex(item => item.id === pid);
+                    if (idx === -1) return;
+
+                    if (action === 'plus') {
+                        cartItems[idx].qty += 1;
+                    } else if (action === 'minus') {
+                        if (cartItems[idx].qty > 1) {
+                            cartItems[idx].qty -= 1;
+                        } else {
+                            cartItems.splice(idx, 1);
+                        }
+                    }
+                    renderCart();
+                });
+            });
+
+            recalculateCartTotal();
+        }
+
+        function recalculateCartTotal() {
+            let total = 0;
+            cartItems.forEach(entry => {
+                const prod = getProductById(entry.id);
+                if (prod) {
+                    total += prod.price * entry.qty;
+                }
+            });
+
+            const checkoutBtn = document.getElementById('checkout-btn');
+            if (checkoutBtn) {
+                const label = translations[currentLang] ? translations[currentLang].checkout : 'إتمام الطلب';
+                checkoutBtn.innerHTML = label + ' - ' + formatOMRHtml(total, currentLang);
+                const cartPageActive = document.getElementById('cart-page')?.classList.contains('active');
+                checkoutBtn.style.display = (cartItems.length > 0 && cartPageActive) ? 'block' : 'none';
+            }
+            syncOMRSymbols();
+        }
+
+        function flyImageToCartNav(sourceImg) {
+            const cartNavBtn = document.getElementById('nav-cart-btn');
+            if (!sourceImg || !cartNavBtn) return;
+
+            const srcRect = sourceImg.getBoundingClientRect();
+            const dstRect = cartNavBtn.getBoundingClientRect();
+            if (!srcRect.width || !dstRect.width) return;
+
+            const clone = document.createElement('div');
+            clone.className = 'fly-to-cart-clone';
+            clone.style.width = srcRect.width + 'px';
+            clone.style.height = srcRect.height + 'px';
+            clone.style.left = srcRect.left + 'px';
+            clone.style.top = srcRect.top + 'px';
+
+            const imgCopy = document.createElement('img');
+            imgCopy.src = sourceImg.src;
+            clone.appendChild(imgCopy);
+            document.body.appendChild(clone);
+
+            const targetCenterX = dstRect.left + dstRect.width / 2;
+            const targetCenterY = dstRect.top + dstRect.height / 2;
+            const startCenterX = srcRect.left + srcRect.width / 2;
+            const startCenterY = srcRect.top + srcRect.height / 2;
+
+            const dx = targetCenterX - startCenterX;
+            const dy = targetCenterY - startCenterY;
+
+            const anim = clone.animate([
+                {
+                    transform: 'translate3d(0px, 0px, 0) scale(1)',
+                    opacity: 1
+                },
+                {
+                    transform: `translate3d(${(dx * 0.55).toFixed(1)}px, ${(dy * 0.55 - 28).toFixed(1)}px, 0) scale(0.72)`,
+                    opacity: 0.92,
+                    offset: 0.55
+                },
+                {
+                    transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.24)`,
+                    opacity: 0.15
+                }
+            ], {
+                duration: 540,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'forwards'
+            });
+
+            anim.onfinish = function () {
+                clone.remove();
+                cartNavBtn.classList.remove('cart-bump');
+                void cartNavBtn.offsetWidth;
+                cartNavBtn.classList.add('cart-bump');
+                setTimeout(() => cartNavBtn.classList.remove('cart-bump'), 380);
+            };
+        }
+
+        function addProductToCartWithAnimation(productId, sourceImg) {
+            const prod = getProductById(productId);
+            if (!prod) return;
+
+            flyImageToCartNav(sourceImg);
+
+            const existing = cartItems.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cartItems.push({ id: productId, qty: 1 });
+            }
+
+            renderCart();
+        }
+
+        function refreshOMRDisplays() {
+            if (currentLang === 'ar') {
+                setHtml('order-meta-1', 'بيتزا هت • ' + formatOMRHtml(6.9, 'ar') + ' • اليوم ٧:٣٠ م');
+                setHtml('order-meta-2', 'برجر كنج • ' + formatOMRHtml(4.2, 'ar') + ' • أمس ٩:١٥ م');
+                setHtml('order-meta-3', 'بقالة العثمان • ' + formatOMRHtml(12.0, 'ar') + ' • ٢٨ نوفمبر');
+            } else {
+                setHtml('order-meta-1', 'Pizza Hut • ' + formatOMRHtml(6.9, 'en') + ' • Today 7:30 PM');
+                setHtml('order-meta-2', 'Burger King • ' + formatOMRHtml(4.2, 'en') + ' • Yesterday 9:15 PM');
+                setHtml('order-meta-3', 'Al Othman Grocery • ' + formatOMRHtml(12.0, 'en') + ' • Nov 28');
+            }
+
+            renderStores();
+            renderProducts();
+            renderCart();
+        }
+
+        /* ---------- Dark Mode (Night Mode) ---------- */
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const darkModeItem = document.getElementById('dark-mode-item');
+
+        function setDarkMode(enabled) {
+            document.body.classList.toggle('dark-mode', Boolean(enabled));
+            if (darkModeToggle) {
+                darkModeToggle.classList.toggle('active', Boolean(enabled));
+                darkModeToggle.setAttribute('aria-checked', String(Boolean(enabled)));
+            }
+            requestAnimationFrame(function () {
+                syncLensToActive(true);
+                computeLogoCenterShift();
+                syncOMRSymbols();
+            });
+        }
+
+        function toggleDarkMode() {
+            const nextState = !document.body.classList.contains('dark-mode');
+            setDarkMode(nextState);
+        }
+
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                toggleDarkMode();
+            });
+        }
+        if (darkModeItem) {
+            darkModeItem.addEventListener('click', function () {
+                toggleDarkMode();
+            });
+        }
+
+        /* ---------- Smooth Header Logo Centering on Scroll ---------- */
+        const mainHeader = document.getElementById('main-header');
+        const logoElement = document.getElementById('logo-text');
+        const headerContent = mainHeader ? mainHeader.querySelector('.header-content') : null;
+        let scrollRafId = null;
+
+        function computeLogoCenterShift() {
+            if (!mainHeader || !logoElement || !headerContent) return;
+
+            const wasScrolled = mainHeader.classList.contains('scrolled');
+            const prevTransition = logoElement.style.transition;
+            logoElement.style.transition = 'none';
+            if (wasScrolled) mainHeader.classList.remove('scrolled');
+
+            const contentRect = headerContent.getBoundingClientRect();
+            const logoRect = logoElement.getBoundingClientRect();
+            const contentCenter = contentRect.left + contentRect.width / 2;
+            const logoCenter = logoRect.left + logoRect.width / 2;
+            const shiftX = contentCenter - logoCenter;
+
+            logoElement.style.setProperty('--logo-shift-x', shiftX.toFixed(1) + 'px');
+            void logoElement.offsetWidth;
+
+            if (wasScrolled) mainHeader.classList.add('scrolled');
+            logoElement.style.transition = prevTransition || '';
+        }
+
+        let lastScrollY = window.scrollY || 0;
+
+        function updateHeaderScrollState() {
+            scrollRafId = null;
+            const currentY = window.scrollY || 0;
+            if (mainHeader) {
+                const shouldCollapse = currentY > 36;
+                mainHeader.classList.toggle('scrolled', shouldCollapse);
+            }
+            if (navBar) {
+                if (currentY > lastScrollY && currentY > 60) {
+                    if (!navBar.classList.contains('collapsed')) {
+                        navBar.classList.add('collapsed');
+                    }
+                } else if (currentY < lastScrollY - 8 || currentY <= 40) {
+                    if (navBar.classList.contains('collapsed')) {
+                        navBar.classList.remove('collapsed');
+                        setTimeout(() => syncLensToActive(true), 520);
+                    }
+                }
+            }
+            lastScrollY = currentY;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (scrollRafId === null) {
+                scrollRafId = requestAnimationFrame(updateHeaderScrollState);
+            }
+        }, { passive: true });
+
+        function updateLogo(text) {
+            const logoEl = document.getElementById('logo-text');
+            if (!logoEl) return;
+            logoEl.setAttribute('aria-label', text);
+            const wordmark = logoEl.querySelector('.brand-wordmark');
+            if (wordmark) wordmark.textContent = text;
+            requestAnimationFrame(computeLogoCenterShift);
+        }
+
+        /* ---------- Liquid Glass Lens Navigation ---------- */
+        const navBar = document.getElementById('nav-bar');
+        const navLens = document.getElementById('nav-lens');
+        const navItems = Array.from(document.querySelectorAll('.nav-item'));
+        let moveTimer = null;
+        let pointerDown = false;
+        let isDragging = false;
+        let startX = 0;
+        let dragPointerId = null;
+        let suppressNextClick = false;
+        let currentLensX = 0;
+
+        function getItemMetrics(item) {
+            const barRect = navBar.getBoundingClientRect();
+            const itemRect = item.getBoundingClientRect();
+            const width = Math.max(70, itemRect.width + 2);
+            const x = (itemRect.left - barRect.left) + (itemRect.width - width) / 2;
+            return { x, width };
+        }
+
+        function setLensPosition(x, width, immediate = false) {
+            const barRect = navBar.getBoundingClientRect();
+            const maxX = Math.max(4, barRect.width - width - 4);
+            const clampedX = Math.max(4, Math.min(maxX, x));
+            currentLensX = clampedX;
+
+            if (immediate) {
+                const prevTransition = navLens.style.transition;
+                navLens.style.transition = 'none';
+                navLens.style.width = width + 'px';
+                navLens.style.setProperty('--lens-x', clampedX + 'px');
+                navLens.style.transform = 'translate3d(' + clampedX + 'px, 0, 0)';
+                void navLens.offsetWidth;
+                navLens.style.transition = prevTransition || '';
+            } else {
+                navLens.style.width = width + 'px';
+                navLens.style.setProperty('--lens-x', clampedX + 'px');
+                navLens.style.transform = 'translate3d(' + clampedX + 'px, 0, 0) scale(1.06, 1.03)';
+                navBar.classList.add('moving');
+                clearTimeout(moveTimer);
+                moveTimer = setTimeout(function () {
+                    navLens.style.transform = 'translate3d(' + currentLensX + 'px, 0, 0) scale(1)';
+                    navBar.classList.remove('moving');
+                }, 220);
+            }
+        }
+
+        function syncLensToActive(immediate = false) {
+            const activeItem = navBar.querySelector('.nav-item.active') || navItems[0];
+            if (!activeItem) return;
+            const { x, width } = getItemMetrics(activeItem);
+            setLensPosition(x, width, immediate);
+        }
+
+        function findClosestNavItem(clientX) {
+            let bestItem = navItems[0];
+            let bestDist = Infinity;
+            navItems.forEach(function (item) {
+                const rect = item.getBoundingClientRect();
+                const center = rect.left + rect.width / 2;
+                const dist = Math.abs(clientX - center);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    bestItem = item;
+                }
+            });
+            return bestItem;
+        }
+
+        function navigateTo(pageId, options = {}) {
+            const targetPage = document.getElementById(pageId + '-page');
+            const targetItem = document.querySelector('.nav-item[data-page="' + pageId + '"]');
+            if (!targetPage || !targetItem) return;
+
+            document.querySelectorAll('.page').forEach(function (p) {
+                p.classList.remove('active');
+            });
+            targetPage.classList.add('active');
+
+            navItems.forEach(function (item) {
+                item.classList.toggle('active', item === targetItem);
+            });
+
+            const { x, width } = getItemMetrics(targetItem);
+            setLensPosition(x, width, Boolean(options.immediate));
+
+            if (!options.skipScroll) {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+            recalculateCartTotal();
+            syncOMRSymbols();
+        }
+
+        navItems.forEach(function (item) {
+            item.addEventListener('click', function () {
+                if (suppressNextClick) {
+                    suppressNextClick = false;
+                    return;
+                }
+                navigateTo(item.dataset.page);
+            });
+        });
+
+        navBar.addEventListener('pointerdown', function (e) {
+            if (e.button !== undefined && e.button !== 0) return;
+            pointerDown = true;
+            isDragging = false;
+            startX = e.clientX;
+            dragPointerId = e.pointerId;
+        });
+
+        window.addEventListener('pointermove', function (e) {
+            if (!pointerDown || e.pointerId !== dragPointerId) return;
+
+            if (!isDragging) {
+                if (Math.abs(e.clientX - startX) < 6) return;
+                isDragging = true;
+                navBar.classList.add('dragging');
+                try {
+                    navBar.setPointerCapture(e.pointerId);
+                } catch (_) {}
+            }
+
+            const barRect = navBar.getBoundingClientRect();
+            const hovered = findClosestNavItem(e.clientX);
+            const targetWidth = hovered ? getItemMetrics(hovered).width : 88;
+            const desiredX = (e.clientX - barRect.left) - targetWidth / 2;
+            setLensPosition(desiredX, targetWidth, true);
+        });
+
+        function finishLensDrag(e) {
+            if (!pointerDown || (e && e.pointerId !== undefined && e.pointerId !== dragPointerId)) return;
+            const wasDragging = isDragging;
+            pointerDown = false;
+            isDragging = false;
+            navBar.classList.remove('dragging');
+
+            if (dragPointerId !== null) {
+                try {
+                    if (navBar.hasPointerCapture(dragPointerId)) {
+                        navBar.releasePointerCapture(dragPointerId);
+                    }
+                } catch (_) {}
+            }
+            dragPointerId = null;
+
+            if (wasDragging) {
+                suppressNextClick = true;
+                const lensCenter = navBar.getBoundingClientRect().left + currentLensX + (parseFloat(navLens.style.width) || 88) / 2;
+                const nearest = findClosestNavItem(lensCenter);
+                if (nearest) {
+                    navigateTo(nearest.dataset.page);
+                } else {
+                    syncLensToActive(false);
+                }
+                setTimeout(function () {
+                    suppressNextClick = false;
+                }, 50);
+            }
+        }
+
+        window.addEventListener('pointerup', finishLensDrag);
+        window.addEventListener('pointercancel', finishLensDrag);
+        window.addEventListener('resize', function () {
+            syncLensToActive(true);
+            computeLogoCenterShift();
+        });
+
+        /* ---------- Language ---------- */
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            if (!t) return;
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+            updateLogo(t.logo);
+            setText('location-text', t.location);
+            setText('hero-title', t.heroTitle);
+            setText('hero-subtitle', t.heroSubtitle);
+            setText('cat-all', t.catAll);
+
+            document.querySelectorAll('#cat-restaurant span:last-child').forEach(function (e) { e.textContent = t.catRestaurant; });
+            document.querySelectorAll('#cat-grocery span:last-child').forEach(function (e) { e.textContent = t.catGrocery; });
+            document.querySelectorAll('#cat-cafe span:last-child').forEach(function (e) { e.textContent = t.catCafe; });
+            document.querySelectorAll('#cat-dessert span:last-child').forEach(function (e) { e.textContent = t.catDessert; });
+            document.querySelectorAll('#cat-pharmacy span:last-child').forEach(function (e) { e.textContent = t.catPharmacy; });
+            document.querySelectorAll('#cat-gifts span:last-child').forEach(function (e) { e.textContent = t.catGifts; });
+
+            setText('popular-title', t.popular);
+            setText('products-title', t.products);
+            setText('add-hint', t.addHint);
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.placeholder = t.searchPlaceholder;
+            setText('recent-title', t.recent);
+            setText('cart-title', t.cartTitle);
+            setText('empty-cart-title', t.emptyCartTitle);
+            setText('empty-cart-subtitle', t.emptyCartSubtitle);
+            setText('orders-title', t.ordersTitle);
+            setText('status-1', t.statusShipping);
+            setText('status-2', t.statusDone);
+            setText('status-3', t.statusDone);
+            setText('settings-title', t.settings);
+            setText('dark-mode-label', t.darkMode);
+            setText('lang-label', t.lang);
+            setText('notif-label', t.notifications);
+            setText('location-label', t.deliveryAddress);
+            setText('payment-label', t.payment);
+            setText('help-label', t.help);
+            setText('about-label', t.about);
+            setText('nav-home', t.navHome);
+            setText('nav-search', t.navSearch);
+            setText('nav-cart', t.navCart);
+            setText('nav-orders', t.navOrders);
+            setText('nav-settings', t.navSettings);
+
+            refreshOMRDisplays();
+
+            document.querySelectorAll('.lang-btn').forEach(function (b) {
+                b.classList.toggle('active', b.dataset.lang === lang);
+            });
+
+            requestAnimationFrame(function () {
+                syncLensToActive(true);
+                computeLogoCenterShift();
+            });
+        }
+
+        let langSwitchTimer = null;
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const nextLang = btn.dataset.lang;
+                if (!nextLang || nextLang === currentLang) return;
+
+                clearTimeout(langSwitchTimer);
+                document.body.classList.add('lang-switching');
+
+                langSwitchTimer = setTimeout(function () {
+                    setLanguage(nextLang);
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            document.body.classList.remove('lang-switching');
+                        });
+                    });
+                }, 180);
+            });
+        });
+
+        /* ---------- Categories Horizontal Drag & Selection ---------- */
+        const categoriesStrip = document.getElementById('categories-strip');
+        let catPointerDown = false;
+        let catDragged = false;
+        let catStartX = 0;
+        let catStartScrollLeft = 0;
+
+        if (categoriesStrip) {
+            categoriesStrip.addEventListener('pointerdown', function (e) {
+                if (e.button !== undefined && e.button !== 0) return;
+                catPointerDown = true;
+                catDragged = false;
+                catStartX = e.clientX;
+                catStartScrollLeft = categoriesStrip.scrollLeft;
+            });
+
+            window.addEventListener('pointermove', function (e) {
+                if (!catPointerDown) return;
+                const dx = e.clientX - catStartX;
+                if (Math.abs(dx) > 5) {
+                    if (!catDragged) {
+                        catDragged = true;
+                        categoriesStrip.classList.add('dragging');
+                    }
+                    categoriesStrip.scrollLeft = catStartScrollLeft - dx;
+                }
+            });
+
+            function stopCatDrag() {
+                if (!catPointerDown) return;
+                catPointerDown = false;
+                categoriesStrip.classList.remove('dragging');
+                if (catDragged) {
+                    setTimeout(function () {
+                        catDragged = false;
+                    }, 40);
+                }
+            }
+
+            window.addEventListener('pointerup', stopCatDrag);
+            window.addEventListener('pointercancel', stopCatDrag);
+        }
+
+        document.querySelectorAll('.category-chip').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                if (catDragged) return;
+                document.querySelectorAll('.category-chip').forEach(function (c) {
+                    c.classList.remove('active');
+                });
+                chip.classList.add('active');
+                activeCategory = chip.dataset.category || 'all';
+                renderStores();
+                renderProducts();
+            });
+        });
+
+        /* ---------- Notification toggle ---------- */
+        const notifToggle = document.getElementById('notif-toggle');
+        const notifItem = document.getElementById('notif-item');
+
+        function toggleNotifications() {
+            if (!notifToggle) return;
+            const nextActive = !notifToggle.classList.contains('active');
+            notifToggle.classList.toggle('active', nextActive);
+            notifToggle.setAttribute('aria-checked', String(nextActive));
+        }
+
+        if (notifToggle) {
+            notifToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                toggleNotifications();
+            });
+        }
+        if (notifItem) {
+            notifItem.addEventListener('click', function () {
+                toggleNotifications();
+            });
+        }
+
+        /* ---------- Boot ---------- */
+        setLanguage('ar');
+        syncOMRSymbols();
+        computeLogoCenterShift();
+        updateHeaderScrollState();
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () {
+                syncLensToActive(true);
+                computeLogoCenterShift();
+                syncOMRSymbols();
+            });
+        }
+        window.addEventListener('load', function () {
+            syncLensToActive(true);
+            computeLogoCenterShift();
+            updateHeaderScrollState();
+            syncOMRSymbols();
+        });
+
+        /* ---------- Safari & iOS Home Screen Icon ---------- */
+        function generateAppleTouchIcon() {
+            const iconLink = document.getElementById('apple-touch-icon');
+            if (!iconLink) return;
+
+            const size = 1024;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // خلفية بيضاء نقية
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, size, size);
+
+            const brandColor = '#E06D64';
+            ctx.fillStyle = brandColor;
+
+            // إعداد الخط بدقة عالية
+            ctx.font = '700 220px "Cairo", -apple-system, BlinkMacSystemFont, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+
+            const text = 'صوبك';
+            const metrics = ctx.measureText(text);
+            const textWidth = metrics.width;
+
+            // أبعاد خطوط السرعة الثلاثة (مطابقة للشعار)
+            const gap = 34;
+            const maxLineWidth = 96;
+            const totalWidth = textWidth + gap + maxLineWidth;
+
+            // توسيط المجموعة بالكامل أفقياً وعمودياً
+            const startX = (size - totalWidth) / 2;
+            const centerY = size / 2;
+
+            // رسم كلمة "صوبك"
+            ctx.fillText(text, startX, centerY + 8);
+
+            // رسم خطوط السرعة الثلاثة على اليمين بمحاذاة يسارها مع فجوة ثابتة
+            const linesRightX = startX + textWidth + gap + maxLineWidth;
+            const lineHeight = 20;
+            const lineRadius = 10;
+            const lines = [
+                { y: centerY - 58, w: 68 },
+                { y: centerY - 10, w: 96 },
+                { y: centerY + 38, w: 50 }
+            ];
+
+            lines.forEach(line => {
+                const lx = linesRightX - line.w;
+                ctx.beginPath();
+                if (ctx.roundRect) {
+                    ctx.roundRect(lx, line.y, line.w, lineHeight, lineRadius);
+                } else {
+                    ctx.rect(lx, line.y, line.w, lineHeight);
+                }
+                ctx.fill();
+            });
+
+            iconLink.href = canvas.toDataURL('image/png');
+        }
+
+        generateAppleTouchIcon();
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(generateAppleTouchIcon);
+        }
+    </script>
+</body>
+</html>
