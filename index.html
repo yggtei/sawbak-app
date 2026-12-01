@@ -6,7 +6,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="صوبك">
-    <link rel="apple-touch-icon" id="apple-touch-icon" sizes="180x180" href="">
+    <link rel="icon" type="image/png" href="./icons/sawbak-logo.png">
+    <link rel="apple-touch-icon" id="apple-touch-icon" sizes="180x180" href="./icons/sawbak-logo.png">
+    <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#E06D64">
     <title>صوبك — Sawbak</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3504,71 +3506,75 @@
         });
 
         /* ---------- Safari & iOS Home Screen Icon ---------- */
-        function generateAppleTouchIcon() {
-            const iconLink = document.getElementById('apple-touch-icon');
-            if (!iconLink) return;
+        function applyAppIcons() {
+            const iconPath = './icons/sawbak-logo.png';
+            const appleIcon = document.getElementById('apple-touch-icon');
+            const favicon = document.querySelector('link[rel="icon"]');
 
-            const size = 1024;
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
+            if (appleIcon) appleIcon.href = iconPath;
+            if (favicon) favicon.href = iconPath;
 
-            // خلفية بيضاء نقية
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, size, size);
+            const probe = new Image();
+            probe.onerror = function () {
+                const size = 1024;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
 
-            const brandColor = '#E06D64';
-            ctx.fillStyle = brandColor;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, size, size);
 
-            // إعداد الخط بدقة عالية
-            ctx.font = '700 220px "Cairo", -apple-system, BlinkMacSystemFont, sans-serif';
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
+                const brandColor = '#E06D64';
+                ctx.fillStyle = brandColor;
 
-            const text = 'صوبك';
-            const metrics = ctx.measureText(text);
-            const textWidth = metrics.width;
+                ctx.font = '700 220px "Cairo", -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
 
-            // أبعاد خطوط السرعة الثلاثة (مطابقة للشعار)
-            const gap = 34;
-            const maxLineWidth = 96;
-            const totalWidth = textWidth + gap + maxLineWidth;
+                const text = 'صوبك';
+                const metrics = ctx.measureText(text);
+                const textWidth = metrics.width;
 
-            // توسيط المجموعة بالكامل أفقياً وعمودياً
-            const startX = (size - totalWidth) / 2;
-            const centerY = size / 2;
+                const gap = 34;
+                const maxLineWidth = 96;
+                const totalWidth = textWidth + gap + maxLineWidth;
 
-            // رسم كلمة "صوبك"
-            ctx.fillText(text, startX, centerY + 8);
+                const startX = (size - totalWidth) / 2;
+                const centerY = size / 2;
 
-            // رسم خطوط السرعة الثلاثة على اليمين بمحاذاة يسارها مع فجوة ثابتة
-            const linesRightX = startX + textWidth + gap + maxLineWidth;
-            const lineHeight = 20;
-            const lineRadius = 10;
-            const lines = [
-                { y: centerY - 58, w: 68 },
-                { y: centerY - 10, w: 96 },
-                { y: centerY + 38, w: 50 }
-            ];
+                ctx.fillText(text, startX, centerY + 8);
 
-            lines.forEach(line => {
-                const lx = linesRightX - line.w;
-                ctx.beginPath();
-                if (ctx.roundRect) {
-                    ctx.roundRect(lx, line.y, line.w, lineHeight, lineRadius);
-                } else {
-                    ctx.rect(lx, line.y, line.w, lineHeight);
-                }
-                ctx.fill();
-            });
+                const linesRightX = startX + textWidth + gap + maxLineWidth;
+                const lineHeight = 20;
+                const lineRadius = 10;
+                const lines = [
+                    { y: centerY - 58, w: 68 },
+                    { y: centerY - 10, w: 96 },
+                    { y: centerY + 38, w: 50 }
+                ];
 
-            iconLink.href = canvas.toDataURL('image/png');
+                lines.forEach(line => {
+                    const lx = linesRightX - line.w;
+                    ctx.beginPath();
+                    if (ctx.roundRect) {
+                        ctx.roundRect(lx, line.y, line.w, lineHeight, lineRadius);
+                    } else {
+                        ctx.rect(lx, line.y, line.w, lineHeight);
+                    }
+                    ctx.fill();
+                });
+
+                const fallbackUrl = canvas.toDataURL('image/png');
+                if (appleIcon) appleIcon.href = fallbackUrl;
+                if (favicon) favicon.href = fallbackUrl;
+            };
+            probe.src = iconPath;
         }
 
-        generateAppleTouchIcon();
+        applyAppIcons();
         if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(generateAppleTouchIcon);
+            document.fonts.ready.then(applyAppIcons);
         }
     </script>
 </body>
