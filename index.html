@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --primary-red: #E06D64;
@@ -45,7 +46,6 @@
             --omr-color: var(--primary-red);
         }
 
-        /* Ultra-transparent, crisp, high-contrast glass dark mode */
         body.dark-mode {
             --primary-red: #FF7A70;
             --primary-red-dark: #FFA39C;
@@ -138,7 +138,6 @@
                 inset 0 1.5px 1px rgba(255, 255, 255, 0.36);
         }
 
-        /* ---------- Omani Rial Emblem ---------- */
         .omr-symbol {
             display: inline-flex;
             align-items: center;
@@ -172,7 +171,6 @@
             color: #FFFFFF !important;
         }
 
-        /* ---------- Header & Logo Animation (Identical in Light & Dark Mode) ---------- */
         .header {
             position: sticky;
             top: 0;
@@ -386,7 +384,6 @@
             transform: scale(0.98);
         }
 
-        /* ---------- Hero ---------- */
         .hero {
             padding: 24px 20px 18px;
             max-width: 600px;
@@ -405,7 +402,6 @@
             color: var(--ink-muted);
         }
 
-        /* ---------- Categories ---------- */
         .categories-wrap {
             max-width: 600px;
             margin: 0 auto;
@@ -508,7 +504,6 @@
             stroke-linejoin: round;
         }
 
-        /* ---------- Sections ---------- */
         .section {
             padding: 20px;
             max-width: 600px;
@@ -540,7 +535,6 @@
             color: var(--primary-red);
         }
 
-        /* ---------- Store Cards ---------- */
         .store-card {
             border-radius: 24px;
             padding: 15px;
@@ -636,7 +630,6 @@
             color: #E5B55B;
         }
 
-        /* ---------- Product Grid ---------- */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -721,7 +714,6 @@
             color: var(--primary-red-dark);
         }
 
-        /* ---------- Fly to Cart Animation ---------- */
         .fly-to-cart-clone {
             position: fixed;
             z-index: 2500;
@@ -752,7 +744,6 @@
             color: var(--primary-red-dark);
         }
 
-        /* ---------- Bottom Navigation (Restored Exactly from Uploaded File, Both Modes) ---------- */
         .nav-container {
             position: fixed;
             bottom: 0;
@@ -982,7 +973,6 @@
             white-space: nowrap;
         }
 
-        /* ---------- Search Page (No rectangular rings inside options) ---------- */
         .search-container {
             padding: 20px;
             max-width: 600px;
@@ -1084,7 +1074,6 @@
             stroke-linejoin: round;
         }
 
-        /* ---------- Cart Page ---------- */
         .cart-container {
             padding: 20px;
             max-width: 600px;
@@ -1190,7 +1179,6 @@
             color: var(--ink-dark);
         }
 
-        /* ---------- Orders Page ---------- */
         .orders-container {
             padding: 20px;
             max-width: 600px;
@@ -1257,7 +1245,6 @@
             color: var(--ink-muted);
         }
 
-        /* ---------- Settings Page (No rectangular rings inside options + Glowing Notifications in Dark Mode) ---------- */
         .settings-container {
             padding: 20px;
             max-width: 600px;
@@ -1456,7 +1443,6 @@
             color: #FFD6D2;
         }
 
-        /* ---------- Pages & Transitions ---------- */
         .page {
             display: none;
         }
@@ -1471,7 +1457,6 @@
             to { opacity: 1; }
         }
 
-        /* Checkout */
         .checkout-btn {
             position: fixed;
             bottom: calc(90px + max(10px, calc(env(safe-area-inset-bottom, 0px) - 10px)));
@@ -1499,7 +1484,6 @@
             display: block;
         }
 
-        /* Empty state */
         .empty-state {
             text-align: center;
             padding: 60px 20px;
@@ -1536,7 +1520,6 @@
             color: var(--ink-muted);
         }
 
-        /* Shared icons */
         .icon {
             display: inline-flex;
             align-items: center;
@@ -1575,7 +1558,6 @@
     </style>
 </head>
 <body>
-    <!-- Header -->
     <header class="header" id="main-header">
         <div class="header-content">
             <div class="logo" id="logo-text" aria-label="صوبك">
@@ -1601,7 +1583,6 @@
     </header>
 
     <main class="main-content">
-        <!-- ================= Home ================= -->
         <div class="page active" id="home-page" data-cell="home">
             <section class="hero">
                 <h1 class="hero-title" id="hero-title">ماذا تريد أن تطلب اليوم؟</h1>
@@ -1652,7 +1633,6 @@
             </section>
         </div>
 
-        <!-- ================= Search ================= -->
         <div class="page" id="search-page" data-cell="search">
             <div class="search-container">
                 <div class="search-input-wrapper">
@@ -1674,7 +1654,6 @@
             </div>
         </div>
 
-        <!-- ================= Cart ================= -->
         <div class="page" id="cart-page" data-cell="cart">
             <div class="cart-container">
                 <h2 class="section-title" id="cart-title">سلة التسوق</h2>
@@ -1691,38 +1670,38 @@
             </div>
         </div>
 
-        <!-- ================= Orders ================= -->
         <div class="page" id="orders-page" data-cell="orders">
             <div class="orders-container">
                 <h2 class="section-title" id="orders-title">طلباتي</h2>
 
-                <div class="order-card">
-                    <div class="order-top">
-                        <span class="order-id">#10234</span>
-                        <span class="order-status" id="status-1">قيد التوصيل</span>
+                <div id="orders-list">
+                    <div class="order-card">
+                        <div class="order-top">
+                            <span class="order-id">#10234</span>
+                            <span class="order-status" id="status-1">قيد التوصيل</span>
+                        </div>
+                        <div class="order-meta" id="order-meta-1">بيتزا هت • ٦٫٩٠٠ <span class="omr-symbol"></span> • اليوم ٧:٣٠ م</div>
                     </div>
-                    <div class="order-meta" id="order-meta-1">بيتزا هت • ٦٫٩٠٠ <span class="omr-symbol"></span> • اليوم ٧:٣٠ م</div>
-                </div>
 
-                <div class="order-card">
-                    <div class="order-top">
-                        <span class="order-id">#10198</span>
-                        <span class="order-status done" id="status-2">تم التسليم</span>
+                    <div class="order-card">
+                        <div class="order-top">
+                            <span class="order-id">#10198</span>
+                            <span class="order-status done" id="status-2">تم التسليم</span>
+                        </div>
+                        <div class="order-meta" id="order-meta-2">برجر كنج • ٤٫٢٠٠ <span class="omr-symbol"></span> • أمس ٩:١٥ م</div>
                     </div>
-                    <div class="order-meta" id="order-meta-2">برجر كنج • ٤٫٢٠٠ <span class="omr-symbol"></span> • أمس ٩:١٥ م</div>
-                </div>
 
-                <div class="order-card">
-                    <div class="order-top">
-                        <span class="order-id">#10155</span>
-                        <span class="order-status done" id="status-3">تم التسليم</span>
+                    <div class="order-card">
+                        <div class="order-top">
+                            <span class="order-id">#10155</span>
+                            <span class="order-status done" id="status-3">تم التسليم</span>
+                        </div>
+                        <div class="order-meta" id="order-meta-3">بقالة العثمان • ١٢٫٠٠٠ <span class="omr-symbol"></span> • ٢٨ نوفمبر</div>
                     </div>
-                    <div class="order-meta" id="order-meta-3">بقالة العثمان • ١٢٫٠٠٠ <span class="omr-symbol"></span> • ٢٨ نوفمبر</div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= Settings ================= -->
         <div class="page" id="settings-page" data-cell="settings">
             <div class="settings-container">
                 <h2 class="section-title" id="settings-title">الإعدادات</h2>
@@ -1844,7 +1823,6 @@
         </div>
     </main>
 
-    <!-- ================= Bottom Navigation ================= -->
     <div class="nav-container">
         <nav class="nav-bar" id="nav-bar" aria-label="القائمة الرئيسية">
             <div class="nav-lens" id="nav-lens" aria-hidden="true"></div>
@@ -1899,6 +1877,13 @@
 
     <script>
         'use strict';
+
+        /* ---------- Supabase Configuration ---------- */
+        const SUPABASE_URL = 'https://duqcztkwgrnulbdedqju.supabase.co';
+       const SUPABASE_ANON_KEY = 'sb_publishable__yvvAuM6rrPSPJ8hO26XiQ_mf6XLPlv';
+        const sawbakSupabase = (window.supabase && typeof window.supabase.createClient === 'function')
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            : null;
 
         /* ---------- Omani Currency Emblem SVG ---------- */
         const OMR_EMBLEM_SVG = `<svg viewBox="0 0 120 72" aria-hidden="true"><path d="M56 3 C45 3 38 11 36 22 C35 28 38 33 43 37 L14 37 L7 48 L47 48 C50 53 54 57 59 60 L2 60 L0 70 L94 70 L102 60 L74 60 C66 56 60 51 56 48 L112 48 L120 37 L53 37 C48 33 46 28 48 22 C50 16 56 13 63 14 C70 15 76 21 81 29 L91 23 C84 11 72 3 56 3 Z"/></svg>`;
@@ -2490,6 +2475,22 @@
         const medicinePhotoUrl = createMedicinePhoto();
         const bouquetPhotoUrl = createBouquetPhoto();
 
+        const IMAGE_KEY_MAP = {
+            pizzaPhotoUrl,
+            burgerPhotoUrl,
+            groceryPhotoUrl,
+            starbucksPhotoUrl,
+            bakeryStorePhotoUrl,
+            pharmacyStorePhotoUrl,
+            flowersStorePhotoUrl,
+            saladPhotoUrl,
+            juicePhotoUrl,
+            coffeePhotoUrl,
+            pastryPhotoUrl,
+            medicinePhotoUrl,
+            bouquetPhotoUrl
+        };
+
         /* ---------- Catalog Data ---------- */
         const STORES_DATA = [
             {
@@ -2592,7 +2593,7 @@
             }
         ];
 
-        const PRODUCTS_DATA = [
+        const FALLBACK_PRODUCTS_DATA = [
             {
                 id: 'pepperoni-pizza',
                 category: 'restaurant',
@@ -2702,6 +2703,131 @@
                 orangeCard: false
             }
         ];
+
+        let PRODUCTS_DATA = FALLBACK_PRODUCTS_DATA.slice();
+
+        function resolveProductImage(row) {
+            if (row.image_url && typeof row.image_url === 'string' && row.image_url.trim()) {
+                return row.image_url.trim();
+            }
+            if (row.image_key && IMAGE_KEY_MAP[row.image_key]) {
+                return IMAGE_KEY_MAP[row.image_key];
+            }
+            const fallbackItem = FALLBACK_PRODUCTS_DATA.find(item => item.id === row.id);
+            return fallbackItem ? fallbackItem.image : pizzaPhotoUrl;
+        }
+
+        async function loadProductsFromSupabase() {
+            if (!sawbakSupabase) return;
+            try {
+                const { data, error } = await sawbakSupabase
+                    .from('products')
+                    .select('*')
+                    .order('created_at', { ascending: true });
+
+                if (error) {
+                    console.warn('Supabase products query warning:', error.message);
+                    return;
+                }
+
+                if (Array.isArray(data) && data.length > 0) {
+                    PRODUCTS_DATA = data.map(row => ({
+                        id: row.id,
+                        category: row.category || 'all',
+                        nameAr: row.name_ar || row.name || row.id,
+                        nameEn: row.name_en || row.name_ar || row.id,
+                        price: Number(row.price || 0),
+                        image: resolveProductImage(row),
+                        orangeCard: Boolean(row.orange_card)
+                    }));
+                    renderProducts();
+                    renderCart();
+                }
+            } catch (err) {
+                console.warn('Supabase products fetch failed:', err);
+            }
+        }
+
+        async function saveOrderToSupabase(itemsSnapshot, totalOmr) {
+            if (!sawbakSupabase) {
+                return { ok: false, reason: 'no-client' };
+            }
+            try {
+                const { data, error } = await sawbakSupabase
+                    .from('orders')
+                    .insert([
+                        {
+                            items: itemsSnapshot,
+                            total_omr: Number(totalOmr || 0),
+                            status: 'قيد التوصيل'
+                        }
+                    ])
+                    .select();
+
+                if (error) {
+                    console.error('Supabase order insert error:', error.message);
+                    return { ok: false, reason: error.message };
+                }
+
+                return { ok: true, order: data && data[0] ? data[0] : null };
+            } catch (err) {
+                console.error('Supabase order insert failed:', err);
+                return { ok: false, reason: String(err) };
+            }
+        }
+
+        async function loadOrdersFromSupabase() {
+            if (!sawbakSupabase) return;
+            const listEl = document.getElementById('orders-list');
+            if (!listEl) return;
+
+            try {
+                const { data, error } = await sawbakSupabase
+                    .from('orders')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(15);
+
+                if (error || !Array.isArray(data) || data.length === 0) {
+                    return;
+                }
+
+                listEl.innerHTML = data.map(order => {
+                    const itemsArr = Array.isArray(order.items) ? order.items : [];
+                    const totalQty = itemsArr.reduce((acc, item) => acc + Number(item.qty || 1), 0);
+                    const isDone = order.status === 'تم التسليم' || order.status === 'Delivered';
+                    const statusLabel = currentLang === 'ar'
+                        ? (order.status || 'قيد التوصيل')
+                        : (isDone ? 'Delivered' : 'On the way');
+                    const dateLabel = order.created_at
+                        ? new Date(order.created_at).toLocaleString(currentLang === 'ar' ? 'ar-OM' : 'en-OM', {
+                            month: 'short',
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })
+                        : '';
+
+                    const countText = currentLang === 'ar'
+                        ? `${totalQty} عناصر`
+                        : `${totalQty} items`;
+
+                    return `
+                        <div class="order-card">
+                            <div class="order-top">
+                                <span class="order-id">#${order.id}</span>
+                                <span class="order-status ${isDone ? 'done' : ''}">${statusLabel}</span>
+                            </div>
+                            <div class="order-meta">${countText} • ${formatOMRHtml(order.total_omr || 0, currentLang)}${dateLabel ? ` • ${dateLabel}` : ''}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                syncOMRSymbols();
+            } catch (err) {
+                console.warn('Supabase orders fetch failed:', err);
+            }
+        }
 
         /* ---------- Omani Rial Formatting ---------- */
         const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -2950,15 +3076,19 @@
             recalculateCartTotal();
         }
 
-        function recalculateCartTotal() {
+        function getCartTotal() {
             let total = 0;
             cartItems.forEach(entry => {
                 const prod = getProductById(entry.id);
                 if (prod) {
-                    total += prod.price * entry.qty;
+                    total += Number(prod.price || 0) * Number(entry.qty || 1);
                 }
             });
+            return total;
+        }
 
+        function recalculateCartTotal() {
+            const total = getCartTotal();
             const checkoutBtn = document.getElementById('checkout-btn');
             if (checkoutBtn) {
                 const label = translations[currentLang] ? translations[currentLang].checkout : 'إتمام الطلب';
@@ -2967,6 +3097,35 @@
                 checkoutBtn.style.display = (cartItems.length > 0 && cartPageActive) ? 'block' : 'none';
             }
             syncOMRSymbols();
+        }
+
+        const checkoutBtnEl = document.getElementById('checkout-btn');
+        if (checkoutBtnEl) {
+            checkoutBtnEl.addEventListener('click', async function () {
+                if (!cartItems.length) return;
+                const total = getCartTotal();
+                const snapshot = cartItems.map(entry => {
+                    const prod = getProductById(entry.id);
+                    return {
+                        id: entry.id,
+                        name_ar: prod ? prod.nameAr : entry.id,
+                        name_en: prod ? prod.nameEn : entry.id,
+                        price: prod ? prod.price : 0,
+                        qty: entry.qty
+                    };
+                });
+
+                checkoutBtnEl.disabled = true;
+                const saved = await saveOrderToSupabase(snapshot, total);
+                checkoutBtnEl.disabled = false;
+
+                if (saved.ok) {
+                    cartItems = [];
+                    renderCart();
+                    await loadOrdersFromSupabase();
+                    navigateTo('orders');
+                }
+            });
         }
 
         function flyImageToCartNav(sourceImg) {
@@ -3056,9 +3215,9 @@
             renderStores();
             renderProducts();
             renderCart();
+            loadOrdersFromSupabase();
         }
 
-        /* ---------- Dark Mode (Night Mode) ---------- */
         const darkModeToggle = document.getElementById('dark-mode-toggle');
         const darkModeItem = document.getElementById('dark-mode-item');
 
@@ -3092,7 +3251,6 @@
             });
         }
 
-        /* ---------- Smooth Header Logo Centering on Scroll ---------- */
         const mainHeader = document.getElementById('main-header');
         const logoElement = document.getElementById('logo-text');
         const headerContent = mainHeader ? mainHeader.querySelector('.header-content') : null;
@@ -3158,7 +3316,6 @@
             requestAnimationFrame(computeLogoCenterShift);
         }
 
-        /* ---------- Liquid Glass Lens Navigation ---------- */
         const navBar = document.getElementById('nav-bar');
         const navLens = document.getElementById('nav-lens');
         const navItems = Array.from(document.querySelectorAll('.nav-item'));
@@ -3247,6 +3404,9 @@
             if (!options.skipScroll) {
                 window.scrollTo({ top: 0, behavior: 'instant' });
             }
+            if (pageId === 'orders') {
+                loadOrdersFromSupabase();
+            }
             recalculateCartTotal();
             syncOMRSymbols();
         }
@@ -3326,7 +3486,6 @@
             computeLogoCenterShift();
         });
 
-        /* ---------- Language ---------- */
         function setLanguage(lang) {
             currentLang = lang;
             const t = translations[lang];
@@ -3407,7 +3566,6 @@
             });
         });
 
-        /* ---------- Categories Horizontal Drag & Selection ---------- */
         const categoriesStrip = document.getElementById('categories-strip');
         let catPointerDown = false;
         let catDragged = false;
@@ -3463,7 +3621,6 @@
             });
         });
 
-        /* ---------- Notification toggle ---------- */
         const notifToggle = document.getElementById('notif-toggle');
         const notifItem = document.getElementById('notif-item');
 
@@ -3488,6 +3645,8 @@
 
         /* ---------- Boot ---------- */
         setLanguage('ar');
+        loadProductsFromSupabase();
+        loadOrdersFromSupabase();
         syncOMRSymbols();
         computeLogoCenterShift();
         updateHeaderScrollState();
@@ -3505,7 +3664,6 @@
             syncOMRSymbols();
         });
 
-        /* ---------- Safari & iOS Home Screen Icon ---------- */
         function applyAppIcons() {
             const iconPath = './icons/sawbak-logo.png';
             const appleIcon = document.getElementById('apple-touch-icon');
